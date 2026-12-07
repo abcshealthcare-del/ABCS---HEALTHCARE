@@ -195,8 +195,9 @@
           <span id="cloud-status-text">Connecting Tree...</span>
         </div>
 
+        <!-- Hidden from regular visitors; revealed via ?owner=1 or Cmd/Ctrl + Shift + O -->
         <button id="owner-mode-btn" type="button" onclick="toggleOwnerMode()"
-          class="px-3 py-2 rounded-full text-xs font-semibold bg-white text-ink-700 hover:text-ink-900 border border-parchment-300 shadow-2xs transition cursor-pointer"
+          class="hidden px-3 py-2 rounded-full text-xs font-semibold bg-white text-ink-700 hover:text-ink-900 border border-parchment-300 shadow-2xs transition cursor-pointer"
           title="Unlock Owner Mode to delete any letter">
           🔒 Owner
         </button>
@@ -883,6 +884,7 @@
 
     const currentVisitorOwnerKey = getOrCreateVisitorOwnerKey();
     let isOwnerUnlocked = false;
+    let isOwnerButtonVisible = false;
     try {
       isOwnerUnlocked = sessionStorage.getItem(OWNER_UNLOCK_STORAGE) === 'true';
     } catch (e) {}
@@ -1240,13 +1242,21 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
       return letter.ownerKey === currentVisitorOwnerKey;
     }
 
+    function revealOwnerControls() {
+      isOwnerButtonVisible = true;
+      refreshOwnerUI();
+    }
+
     function refreshOwnerUI() {
       const btn = document.getElementById('owner-mode-btn');
       if (btn) {
+        const showBtn = isOwnerButtonVisible || isOwnerUnlocked;
+        btn.className = `${showBtn ? '' : 'hidden '}px-3 py-2 rounded-full text-xs font-semibold ${
+          isOwnerUnlocked
+            ? 'bg-amber-100 text-amber-950 border border-amber-400'
+            : 'bg-white text-ink-700 hover:text-ink-900 border border-parchment-300'
+        } shadow-2xs transition cursor-pointer`;
         btn.textContent = isOwnerUnlocked ? '🔓 Owner Mode' : '🔒 Owner';
-        btn.className = isOwnerUnlocked
-          ? 'px-3 py-2 rounded-full text-xs font-semibold bg-amber-100 text-amber-950 border border-amber-400 shadow-2xs transition cursor-pointer'
-          : 'px-3 py-2 rounded-full text-xs font-semibold bg-white text-ink-700 hover:text-ink-900 border border-parchment-300 shadow-2xs transition cursor-pointer';
       }
       const delBtn = document.getElementById('reader-delete-btn');
       const activeLetter = letters.find(l => l.id === activeReaderLetterId);
@@ -1259,6 +1269,7 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
     }
 
     window.toggleOwnerMode = function() {
+      revealOwnerControls();
       if (isOwnerUnlocked) {
         isOwnerUnlocked = false;
         try { sessionStorage.removeItem(OWNER_UNLOCK_STORAGE); } catch (e) {}
@@ -2332,6 +2343,14 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
     }
 
     document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'o') {
+        e.preventDefault();
+        revealOwnerControls();
+        if (!isOwnerUnlocked) {
+          window.toggleOwnerMode();
+        }
+        return;
+      }
       if (e.key === 'Escape') {
         window.closeReader();
         window.closeComposer();
@@ -2339,7 +2358,13 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
       }
     });
 
-    window.addEventListener('DOMContentLoaded', initApp);
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('owner') === '1' || isOwnerUnlocked) {
+        isOwnerButtonVisible = true;
+      }
+      initApp();
+    });
   </script>
 </body>
 </html>
