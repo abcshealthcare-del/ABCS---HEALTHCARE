@@ -1,546 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ABCS-Healthcare — Dementia: Letter of Memory</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            editorial: ['"Playfair Display"', 'Georgia', 'serif'],
-            serif: ['"Lora"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            parchment: {
-              50: '#FDFBF7',
-              100: '#F9F4EA',
-              200: '#F1E6D2',
-              300: '#E5D1B0',
-            },
-            sage: {
-              50: '#F3F6F3',
-              100: '#E2EAE3',
-              200: '#C5D5C7',
-              500: '#5C7C62',
-              700: '#3B5440',
-              900: '#1F3022',
-            },
-            forgetmenot: {
-              50: '#F2F5FC',
-              100: '#E3EAF9',
-              200: '#C7D6F3',
-              500: '#5B7FD1',
-              700: '#3B599E',
-              900: '#1F315C',
-            },
-            ink: {
-              900: '#231F1D',
-              700: '#4A423D',
-              500: '#786D66',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
-  <style>
-    /* Custom typography & smooth scrollbars */
-    body {
-      background-color: #FAF6EF;
-      color: #231F1D;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
-    }
-
-    /* Gentle swaying animations for tree notes & charms */
-    @keyframes swaySlow {
-      0%, 100% { transform: translateX(-50%) rotate(-2.4deg); }
-      50% { transform: translateX(-50%) rotate(2.6deg); }
-    }
-
-    @keyframes swayMedium {
-      0%, 100% { transform: translateX(-50%) rotate(2.1deg); }
-      50% { transform: translateX(-50%) rotate(-2.5deg); }
-    }
-
-    @keyframes swayGentle {
-      0%, 100% { transform: translateX(-50%) rotate(-1.6deg); }
-      50% { transform: translateX(-50%) rotate(1.9deg); }
-    }
-
-    @keyframes fireflyGlow {
-      0%, 100% { opacity: 0.25; transform: translate(0, 0) scale(0.9); }
-      50% { opacity: 0.95; transform: translate(6px, -12px) scale(1.25); }
-    }
-
-    @keyframes petalDrift {
-      0% { transform: translateY(-10px) translateX(0px) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.85; }
-      85% { opacity: 0.75; }
-      100% { transform: translateY(520px) translateX(48px) rotate(240deg); opacity: 0; }
-    }
-
-    .sway-slow {
-      transform-origin: top center;
-      animation: swaySlow 5.8s ease-in-out infinite;
-    }
-
-    .sway-medium {
-      transform-origin: top center;
-      animation: swayMedium 4.7s ease-in-out infinite;
-    }
-
-    .sway-gentle {
-      transform-origin: top center;
-      animation: swayGentle 6.4s ease-in-out infinite;
-    }
-
-    .firefly {
-      animation: fireflyGlow 6s ease-in-out infinite;
-    }
-
-    .petal-drift {
-      animation: petalDrift 13s linear infinite;
-    }
-
-    /* Paper Surface Textures */
-    .texture-cotton {
-      background-image: radial-gradient(rgba(120, 109, 102, 0.05) 1px, transparent 0);
-      background-size: 16px 16px;
-    }
-
-    .texture-linen {
-      background-image:
-        repeating-linear-gradient(0deg, rgba(120, 109, 102, 0.045) 0px, rgba(120, 109, 102, 0.045) 1px, transparent 1px, transparent 6px),
-        repeating-linear-gradient(90deg, rgba(120, 109, 102, 0.045) 0px, rgba(120, 109, 102, 0.045) 1px, transparent 1px, transparent 6px);
-    }
-
-    .texture-botanical {
-      background-image:
-        radial-gradient(circle at 12% 14%, rgba(92, 124, 98, 0.11) 0%, transparent 28%),
-        radial-gradient(circle at 88% 82%, rgba(92, 124, 98, 0.12) 0%, transparent 32%),
-        radial-gradient(circle at 85% 18%, rgba(91, 127, 209, 0.10) 0%, transparent 26%);
-    }
-
-    .texture-forgetmenot {
-      background-image:
-        radial-gradient(circle at 14% 16%, rgba(91, 127, 209, 0.14) 0%, transparent 30%),
-        radial-gradient(circle at 86% 80%, rgba(126, 158, 224, 0.15) 0%, transparent 32%),
-        radial-gradient(circle at 50% 10%, rgba(224, 180, 88, 0.09) 0%, transparent 25%);
-    }
-
-    .texture-deckled {
-      background-image:
-        radial-gradient(circle at 20% 25%, rgba(168, 138, 96, 0.13), transparent 48%),
-        radial-gradient(circle at 80% 75%, rgba(154, 124, 82, 0.14), transparent 52%);
-    }
-
-    .texture-starry {
-      background-image:
-        radial-gradient(1.5px 1.5px at 18% 22%, rgba(253, 230, 138, 0.45) 50%, transparent 100%),
-        radial-gradient(1px 1px at 74% 16%, rgba(255, 255, 255, 0.4) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 84% 64%, rgba(253, 230, 138, 0.38) 50%, transparent 100%),
-        radial-gradient(1px 1px at 28% 78%, rgba(255, 255, 255, 0.35) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 55% 42%, rgba(253, 230, 138, 0.25) 50%, transparent 100%);
-    }
-
-    .texture-kraft {
-      background-image:
-        repeating-linear-gradient(45deg, rgba(92, 64, 36, 0.035) 0px, rgba(92, 64, 36, 0.035) 2px, transparent 2px, transparent 8px),
-        radial-gradient(circle at 50% 50%, rgba(120, 82, 42, 0.07), transparent 75%);
-    }
-
-    /* Tag Shape Variants for Hanging Letters */
-    .tag-shape-classic {
-      border-radius: 0.75rem;
-    }
-    .tag-shape-arch {
-      border-radius: 2rem 2rem 0.65rem 0.65rem;
-    }
-    .tag-shape-bookmark {
-      border-radius: 0.65rem 0.65rem 1.35rem 1.35rem;
-      clip-path: polygon(0% 0%, 100% 0%, 100% 91%, 50% 100%, 0% 91%);
-      padding-bottom: 1.05rem !important;
-    }
-    .tag-shape-scroll {
-      border-radius: 1.15rem;
-      box-shadow: inset 0 4px 6px -2px rgba(0,0,0,0.08), inset 0 -4px 6px -2px rgba(0,0,0,0.08), 0 6px 14px -3px rgba(0,0,0,0.16);
-    }
-
-    /* Subtle lined paper background for reading/writing comfort */
-    .paper-lines-subtle {
-      background-image: repeating-linear-gradient(
-        to bottom,
-        transparent,
-        transparent 31px,
-        currentColor 31px,
-        currentColor 32px
-      );
-      background-size: 100% 32px;
-    }
-
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(120, 109, 102, 0.28);
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(120, 109, 102, 0.45);
-    }
-  </style>
-</head>
-<body class="min-h-screen flex flex-col selection:bg-sage-200 selection:text-sage-900">
-
-  <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-  <!-- Top Navigation Header -->
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-[#FAF6EF]/92 border-b border-stone-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand Identity: ABCS-Healthcare | Dementia: Letter of Memory -->
-      <div class="flex items-center gap-3.5">
-        <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#F4F4F4] flex items-center justify-center shadow-sm border-2 border-stone-300/90 overflow-hidden shrink-0">
-          <!-- Primary Logo Image (Uses exact 'ABCS logo tròn.jpg' when placed in the same repo folder) -->
-          <img id="abcs-header-logo"
-            src="ABCS%20logo%20tr%C3%B2n.jpg"
-            alt="ABCS - Healthcare Logo"
-            class="w-full h-full object-cover rounded-full"
-            onerror="this.style.display='none'; document.getElementById('abcs-fallback-logo').classList.remove('hidden');" />
-          <!-- Exact High-Detail Vector Recreation of the ABCS - HEALTHCARE Circular Logo -->
-          <svg id="abcs-fallback-logo" class="hidden w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="ABCS - Healthcare Logo">
-            <circle cx="100" cy="100" r="98" fill="#F4F4F4" />
-            <!-- Top Lightbulb & Rays -->
-            <g stroke="#1C242B" stroke-width="2.2" fill="none" stroke-linecap="round">
-              <circle cx="100" cy="40" r="9" fill="#1C242B" />
-              <path d="M97 38c0-2 6-2 6 0 0 1.5-2 2-2 4h-2c0-2-2-2.5-2-4Z" fill="#F4F4F4" stroke="none" />
-              <path d="M95 51h10M96 54h8" />
-              <path d="M100 22v5M86 27l3.5 3.5M114 27l-3.5 3.5M81 40h5M114 40h5" />
-            </g>
-            <!-- Upper Left Syringe & Heart Icon -->
-            <g stroke="#1C242B" stroke-width="2" stroke-linejoin="round">
-              <rect x="74" y="32" width="7" height="22" rx="1.5" fill="#DCE4E8" />
-              <path d="M77.5 24v8M73 24h9M77.5 54v9" stroke-linecap="round" />
-              <path d="M62 56c-4-4-10-1-10 4 0 5 10 11 10 11s10-6 10-11c0-5-6-8-10-4Z" fill="#E36D65" />
-              <path d="M55 61h4l2-3 2 6 2-3h4" fill="none" stroke="#1C242B" stroke-width="1.5" stroke-linecap="round" />
-            </g>
-            <!-- Upper Right Round Flask & Micro-icons -->
-            <g stroke="#1C242B" stroke-width="2">
-              <circle cx="127" cy="49" r="11" fill="#A5D4B3" />
-              <path d="M116 49c4-2 18-2 22 0" fill="none" />
-              <rect x="123.5" y="31" width="7" height="8" fill="#F4F4F4" />
-              <path d="M121.5 31h11" stroke-linecap="round" />
-            </g>
-            <!-- Middle Left Dropper Bottle & Round Leaf Flask -->
-            <g stroke="#1C242B" stroke-width="2" stroke-linejoin="round">
-              <rect x="38" y="74" width="16" height="24" rx="3" fill="#F4F4F4" />
-              <rect x="40" y="83" width="12" height="12" rx="1" fill="#E36D65" stroke="none" />
-              <rect x="42" y="68" width="8" height="6" fill="#DCE4E8" />
-              <path d="M44 68v-6a2 2 0 0 1 4 0v6" fill="#1C242B" />
-              <circle cx="62" cy="115" r="14" fill="#95CCA6" />
-              <rect x="58.5" y="94" width="7" height="8" fill="#F4F4F4" />
-              <path d="M56.5 94h11M62 124v-13M62 117l-4-3M62 114l4-3" fill="none" stroke-linecap="round" />
-            </g>
-            <!-- Central Anatomical Heart -->
-            <g stroke="#1C242B" stroke-width="2.6" stroke-linejoin="round">
-              <!-- Aorta & Vessels -->
-              <path d="M91 60v13M97 57v14M103 57v14M109 61v13" fill="none" stroke-linecap="round" />
-              <path d="M89 60h4M95 57h4M101 57h4M107 61h4" fill="none" stroke-linecap="round" />
-              <!-- Heart Chambers -->
-              <path d="M100 124 C74 108, 72 74, 90 67 C96 65, 100 70, 100 74 C100 70, 104 65, 110 67 C128 74, 126 108, 100 124 Z" fill="#E36D65" />
-              <!-- Coronary Vessels -->
-              <path d="M100 76v42M100 86l-11 9M100 94l12 9M100 103l-9 8" fill="none" stroke-width="2" stroke-linecap="round" />
-            </g>
-            <!-- Right Botanical Leaves, Mini Heart, DNA Helix & Erlenmeyer Flask -->
-            <g stroke="#1C242B" stroke-width="1.9" stroke-linejoin="round">
-              <path d="M134 66c10-5 19 0 19 8-9 5-19 0-19-8Z" fill="#63A37E" />
-              <path d="M132 82c10-5 19 0 19 8-9 5-19 0-19-8Z" fill="#63A37E" />
-              <!-- DNA Double Helix -->
-              <path d="M133 103c6 4 6 10 0 14s-6 10 0 14M143 103c-6 4-6 10 0 14s6 10 0 14" fill="none" stroke-linecap="round" />
-              <path d="M134 107h8M134 117h8M134 127h8" fill="none" stroke-width="1.5" />
-              <!-- Bottom Right Erlenmeyer Flask -->
-              <path d="M115 113h7v7l8 16h-23l8-16v-7Z" fill="#8CC49E" />
-              <path d="M113 113h11" stroke-linecap="round" />
-            </g>
-            <!-- Bottom Left Brain-Lobe Flask -->
-            <g stroke="#1C242B" stroke-width="1.9" stroke-linejoin="round">
-              <circle cx="80" cy="127" r="12" fill="#F4F4F4" />
-              <path d="M70 129c3-4 17-4 20 0a10 10 0 0 1-20 0Z" fill="#E36D65" />
-              <rect x="77" y="109" width="6" height="7" fill="#F4F4F4" />
-            </g>
-            <!-- Official Brand Typography -->
-            <text x="100" y="153" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14.5" fill="#14181C" letter-spacing="0.4">ABCS - HEALTHCARE</text>
-            <text x="100" y="166" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="500" font-size="7.2" fill="#2E353B">Anatomy Biology Chemistry Science</text>
-            <text x="100" y="176" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="7.4" fill="#2E353B" letter-spacing="0.5">HEALTHCARE</text>
-          </svg>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="text-[11px] font-bold uppercase tracking-widest text-forgetmenot-700 bg-forgetmenot-100/90 px-2 py-0.5 rounded-md border border-forgetmenot-200">
-              ABCS - HEALTHCARE
-            </span>
-            <button onclick="openAboutModal()" class="text-[11px] font-medium text-ink-500 hover:text-forgetmenot-700 underline underline-offset-2 transition">
-              About Event
-            </button>
-          </div>
-          <h1 class="font-display text-2xl sm:text-[28px] font-semibold tracking-tight text-ink-900 leading-tight mt-0.5">
-            Dementia: Letter of Memory
-          </h1>
-        </div>
-      </div>
-
-      <!-- Mode Switcher & Primary CTA -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <!-- View Switcher Pill -->
-        <nav class="inline-flex p-1 rounded-full bg-stone-200/75 border border-stone-300/60" aria-label="View Modes">
-          <button id="btn-view-canopy" onclick="switchView('canopy')"
-            class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 flex items-center gap-1.5 bg-white text-ink-900 shadow-sm">
-            <svg class="w-4 h-4 text-sage-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 22v-7" /><path d="M9 15c-3.5 0-6-2.5-6-6 0-2.8 1.9-5.2 4.6-5.8A6 6 0 0 1 18.4 6.2C20.5 7 22 9 22 11.5c0 3-2.5 5.5-5.5 5.5H9Z" />
-            </svg>
-            <span>Memory Tree</span>
-          </button>
-          <button id="btn-view-archive" onclick="switchView('archive')"
-            class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 flex items-center gap-1.5 text-ink-700 hover:text-ink-900">
-            <svg class="w-4 h-4 text-forgetmenot-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="4" width="18" height="16" rx="2" /><path d="m3 7 9 6 9-6" />
-            </svg>
-            <span>Memory Wall</span>
-            <span id="total-letter-badge" class="ml-0.5 px-1.5 py-0.2 text-[11px] rounded-full bg-stone-300/80 text-ink-900">0</span>
-          </button>
-        </nav>
-
-        <!-- Write a Letter Button -->
-        <button onclick="openComposer()"
-          class="px-4 py-2 rounded-full bg-forgetmenot-700 hover:bg-forgetmenot-900 active:scale-[0.99] text-white text-xs sm:text-sm font-medium shadow-sm hover:shadow transition-all duration-200 flex items-center gap-2">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
-          </svg>
-          <span>Hang a Memory</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Content Area -->
-  <main class="flex-1">
-
-    <!-- ===================================================================== -->
-    <!-- VIEW 1: HERO MEMORY TREE SANCTUARY (ALL LETTERS HANG ON BOUGHS)       -->
-    <!-- ===================================================================== -->
-    <section id="view-canopy" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-      <!-- Campaign Hero & Intro Bar -->
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
-        <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-forgetmenot-800 bg-forgetmenot-100/95 px-3 py-1 rounded-full border border-forgetmenot-200">
-              <span>💠</span>
-              <span>ABCS-Healthcare Community</span>
-            </span>
-            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-sage-800 bg-sage-100/90 px-3 py-1 rounded-full border border-sage-200">
-              <span class="w-1.5 h-1.5 rounded-full bg-sage-500 animate-pulse"></span>
-              No Word Limit • 8 Memory Templates + Custom Designer
-            </span>
-          </div>
-          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-ink-900 mt-2">
-            The Tree of Cherished Memories
-          </h2>
-          <p class="text-sm text-ink-700 max-w-2xl mt-1">
-            Honor a loved one living with dementia, thank a devoted caregiver, or preserve a treasured story so it is never forgotten. Every letter hangs from the boughs in your chosen stationery, ribbon, and charm.
-          </p>
-        </div>
-
-        <!-- Quick Action Pills -->
-        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-          <button onclick="openAboutModal()"
-            class="px-3.5 py-2 rounded-2xl bg-forgetmenot-50 hover:bg-forgetmenot-100 text-forgetmenot-900 text-xs font-semibold border border-forgetmenot-200 transition flex items-center gap-1.5">
-            <span>🕯️</span>
-            <span>Why Forget-Me-Nots?</span>
-          </button>
-          <button onclick="openComposer(true)"
-            class="px-4 py-2 rounded-2xl bg-white/95 hover:bg-white text-ink-900 text-xs font-semibold border border-stone-300/90 shadow-xs hover:shadow transition flex items-center gap-2">
-            <span>🎨</span>
-            <span>Design Custom Keepsake</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Interactive Illustrated Sanctuary Stage -->
-      <div class="relative w-full rounded-3xl overflow-hidden border border-stone-300/80 shadow-xl bg-gradient-to-b from-[#E3ECF7] via-[#F5F2E9] to-[#E6DEC8]">
-
-        <!-- Atmospheric Sunbeams, Candlelight Fireflies & Drifting Forget-Me-Not Petals -->
-        <div class="pointer-events-none absolute inset-0 overflow-hidden">
-          <div class="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-amber-100/60 blur-3xl"></div>
-          <div class="absolute top-12 right-1/5 w-72 h-72 rounded-full bg-forgetmenot-200/45 blur-3xl"></div>
-          <!-- Glowing Fireflies -->
-          <div class="firefly absolute top-1/4 left-[18%] w-2 h-2 rounded-full bg-amber-300/90 blur-[1px]"></div>
-          <div class="firefly absolute top-1/3 right-[22%] w-2.5 h-2.5 rounded-full bg-amber-200/95 blur-[1px]" style="animation-delay: 1.8s;"></div>
-          <div class="firefly absolute bottom-1/3 left-[36%] w-2 h-2 rounded-full bg-yellow-300/85 blur-[1px]" style="animation-delay: 3.2s;"></div>
-          <div class="firefly absolute top-[45%] right-[15%] w-2 h-2 rounded-full bg-amber-300/80 blur-[1px]" style="animation-delay: 4.1s;"></div>
-          <div class="firefly absolute top-[22%] left-[54%] w-1.5 h-1.5 rounded-full bg-forgetmenot-200/90 blur-[1px]" style="animation-delay: 2.4s;"></div>
-          <!-- Gentle Falling Forget-Me-Not & Sakura Petals -->
-          <div class="petal-drift absolute top-8 left-[24%] w-2.5 h-2.5 rounded-tl-full rounded-br-full bg-forgetmenot-500/50" style="animation-delay: 0s;"></div>
-          <div class="petal-drift absolute top-4 left-[64%] w-2.5 h-2.5 rounded-tl-full rounded-br-full bg-forgetmenot-500/45" style="animation-delay: 4.5s;"></div>
-          <div class="petal-drift absolute top-12 left-[45%] w-2 h-2 rounded-tl-full rounded-br-full bg-rose-300/55" style="animation-delay: 8.2s;"></div>
-          <div class="petal-drift absolute top-6 left-[78%] w-2 h-2 rounded-tl-full rounded-br-full bg-amber-200/70" style="animation-delay: 10.5s;"></div>
-        </div>
-
-        <!-- SVG Lush Multi-Tiered Elder Message Tree with Forget-Me-Not Blossoms & Lanterns -->
-        <div id="tree-stage-container" class="relative w-full min-h-[670px] sm:min-h-[750px] flex flex-col justify-between transition-all duration-300">
-          <svg class="absolute inset-0 w-full h-full select-none pointer-events-none" viewBox="0 0 1200 750" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#D7E4F2" />
-                <stop offset="55%" stop-color="#F6F2E6" />
-                <stop offset="100%" stop-color="#EAE0CA" />
-              </linearGradient>
-              <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#4A3728" />
-                <stop offset="48%" stop-color="#68503E" />
-                <stop offset="100%" stop-color="#3C2C20" />
-              </linearGradient>
-              <radialGradient id="canopyBack" cx="50%" cy="45%" r="55%">
-                <stop offset="0%" stop-color="#6F9171" stop-opacity="0.72" />
-                <stop offset="100%" stop-color="#416045" stop-opacity="0.9" />
-              </radialGradient>
-              <radialGradient id="canopyFront" cx="45%" cy="40%" r="55%">
-                <stop offset="0%" stop-color="#92B290" stop-opacity="0.84" />
-                <stop offset="100%" stop-color="#517155" stop-opacity="0.94" />
-              </radialGradient>
-              <linearGradient id="hillGrad1" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#9CB395" />
-                <stop offset="100%" stop-color="#708B6B" />
-              </linearGradient>
-              <linearGradient id="hillGrad2" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#B8C7AD" />
-                <stop offset="100%" stop-color="#859D7E" />
-              </linearGradient>
-              <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.9" />
-                <stop offset="60%" stop-color="#F59E0B" stop-opacity="0.35" />
-                <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
-              </radialGradient>
-              <!-- Reusable Forget-Me-Not 5-Petal Blossom Symbol -->
-              <g id="forget-me-not-blossom">
-                <circle cx="0" cy="-6" r="4.5" fill="#7EA3E8" />
-                <circle cx="5.7" cy="-1.8" r="4.5" fill="#6890DF" />
-                <circle cx="3.5" cy="4.8" r="4.5" fill="#7EA3E8" />
-                <circle cx="-3.5" cy="4.8" r="4.5" fill="#6890DF" />
-                <circle cx="-5.7" cy="-1.8" r="4.5" fill="#7EA3E8" />
-                <circle cx="0" cy="0" r="2.6" fill="#FDE047" />
-              </g>
-            </defs>
-
-            <!-- Soft Sky -->
-            <rect width="1200" height="750" fill="url(#skyGrad)" />
-
-            <!-- Soft Sun Halo -->
-            <circle cx="940" cy="115" r="95" fill="#FFFDF7" opacity="0.55" />
-            <circle cx="940" cy="115" r="54" fill="#FFFBF0" opacity="0.82" />
-
-            <!-- Distant Rolling Hills -->
-            <path d="M0 605 Q 290 535 620 595 T 1200 570 L 1200 750 L 0 750 Z" fill="url(#hillGrad2)" opacity="0.65" />
-            <path d="M0 635 Q 360 585 720 630 T 1200 605 L 1200 750 L 0 750 Z" fill="url(#hillGrad1)" />
-
-            <!-- Expansive Back Foliage Canopy -->
-            <g fill="url(#canopyBack)">
-              <circle cx="240" cy="240" r="145" />
-              <circle cx="400" cy="175" r="165" />
-              <circle cx="600" cy="145" r="185" />
-              <circle cx="805" cy="175" r="165" />
-              <circle cx="965" cy="245" r="145" />
-              <circle cx="330" cy="285" r="130" />
-              <circle cx="875" cy="285" r="130" />
-            </g>
-
-            <!-- Gnarled Majestic Tree Trunk & Wide Sweeping Multi-Tiered Boughs -->
-            <g fill="url(#trunkGrad)">
-              <!-- Main Trunk & Spreading Roots -->
-              <path d="M550 660 C554 540, 565 435, 546 345 C524 275, 430 245, 310 235 C375 222, 485 232, 562 292 C578 225, 584 172, 580 120 C596 168, 604 225, 620 288 C700 225, 815 215, 905 232 C795 244, 690 272, 650 342 C632 425, 642 545, 658 660 C628 648, 614 646, 600 662 C584 646, 570 648, 550 660 Z" />
-
-              <!-- Wide Lower Left Bough (Tier 3 Left) -->
-              <path d="M554 375 C445 330, 290 322, 130 352 C265 308, 435 308, 560 348 Z" />
-              <!-- Wide Lower Right Bough (Tier 3 Right) -->
-              <path d="M642 368 C755 322, 915 316, 1070 348 C935 302, 765 304, 636 342 Z" />
-
-              <!-- Mid-Tier Sweeping Branches (Tier 2) -->
-              <path d="M565 295 C455 242, 315 232, 195 252 C310 218, 455 222, 572 272 Z" />
-              <path d="M628 290 C740 238, 885 228, 1005 248 C890 214, 745 218, 622 268 Z" />
-
-              <!-- Upper Crown Branches (Tier 1) -->
-              <path d="M578 215 C505 162, 405 142, 315 148 C405 130, 512 148, 586 196 Z" />
-              <path d="M614 210 C690 158, 795 138, 885 144 C795 126, 685 144, 606 192 Z" />
-            </g>
-
-            <!-- Front Lush Canopy Clusters -->
-            <g fill="url(#canopyFront)">
-              <circle cx="215" cy="245" r="105" />
-              <circle cx="385" cy="175" r="120" />
-              <circle cx="600" cy="130" r="130" />
-              <circle cx="815" cy="175" r="120" />
-              <circle cx="985" cy="245" r="105" />
-            </g>
-
-            <!-- Decorative Warm Candlelight Lanterns Hanging at Outer Branch Tips -->
-            <g>
-              <!-- Left Outer Lantern -->
-              <line x1="150" y1="348" x2="150" y2="386" stroke="#78350F" stroke-width="1.5" />
-              <circle cx="150" cy="402" r="28" fill="url(#lanternGlow)" />
-              <rect x="142" y="388" width="16" height="22" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="1.5" />
-              <circle cx="150" cy="400" r="3.5" fill="#F59E0B" />
-
-              <!-- Right Outer Lantern -->
-              <line x1="1050" y1="344" x2="1050" y2="382" stroke="#78350F" stroke-width="1.5" />
-              <circle cx="1050" cy="398" r="28" fill="url(#lanternGlow)" />
-              <rect x="1042" y="384" width="16" height="22" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="1.5" />
-              <circle cx="1050" cy="396" r="3.5" fill="#F59E0B" />
-
-              <!-- Upper Canopy Accent Lanterns -->
-              <line x1="255" y1="242" x2="255" y2="270" stroke="#78350F" stroke-width="1.2" />
-              <circle cx="255" cy="282" r="20" fill="url(#lanternGlow)" />
-              <rect x="249" y="271" width="12" height="17" rx="3" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2" />
-
-              <line x1="945" y1="242" x2="945" y2="270" stroke="#78350F" stroke-width="1.2" />
-              <circle cx="945" cy="282" r="20" fill="url(#lanternGlow)" />
-              <rect x="939" y="271" width="12" height="17" rx="3" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2" />
-            </g>
-
-            <!-- Blooming Forget-Me-Not Flower Clusters in Canopy & Meadow Roots -->
-            <g opacity="0.92">
-              <!-- Canopy Blossoms -->
-              <use href="#forget-me-not-blossom" x="290" y="190" transform="scale(1.1)" />
-              <use href="#forget-me-not-blossom" x="455" y="135" />
-              <use href="#forget-me-not-blossom" x="530" y="110" transform="scale(1.15)" />
-              <use href="#forget-me-not-blossom" x="720" y="140" />
-              <use href="#forget-me-not-blossom" x="860" y="195" transform="scale(1.1)" />
-              <use href="#forget-me-not-blossom" x="210" y="280" />
-              <use href="#forget-me-not-blossom" x="980" y="275" />
-
-              <!-- Meadow & Tree Root Forget-Me-Not Clusters -->
-              <use href="#forget-me-not-blossom" x="480" y="655" transform="scale(1.1)" />
-              <use href="#forget-me-not-blossom" x="502" y="664" transform="scale(0.9)" />
-              <use href="#forget-me-not-blossom" x="705" y="656" transform="scale(1.1)" />
-              <use href="#forget-me-not-blossom" x="726" y="665" transform="scale(0.9)" />
-              <use href="#forget-me-not-blossom" x="175" y="660" />
-              <use href="#forget-me-not-blossom" x="1010" y="655" />
-            </g>
-
+<!-- ... existing code ... -->
             <!-- Delicate Meadow Grass Tufts at Roots -->
             <g fill="#5B7857" opacity="0.75">
               <path d="M140 680 Q145 650 138 635 Q150 652 154 680 Z" />
@@ -550,263 +8,61 @@
             </g>
           </svg>
 
-          <!-- Interactive Hanging Letters Overlay Layer (Every Letter Hangs From Branches!) -->
+          <!-- Named Dementia-Community Branch Plaques -->
+          <div class="pointer-events-none absolute inset-0 z-10 select-none">
+            <!-- Top Crown Branch: Patients / Loved Ones -->
+            <div class="absolute top-[11%] left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-forgetmenot-900/75 backdrop-blur-xs text-white text-[10px] sm:text-xs font-semibold tracking-wide border border-forgetmenot-200/40 shadow-sm flex items-center gap-1.5 whitespace-nowrap">
+              <span>💠</span>
+              <span>Patients &amp; Loved Ones Branch</span>
+            </div>
+
+            <!-- Mid-Left Branch: Caregivers -->
+            <div class="absolute top-[24%] left-[12%] sm:left-[18%] px-3 py-1 rounded-full bg-amber-950/75 backdrop-blur-xs text-amber-100 text-[10px] sm:text-xs font-semibold tracking-wide border border-amber-300/40 shadow-sm flex items-center gap-1.5 whitespace-nowrap">
+              <span>🕯️</span>
+              <span>Caregivers Branch</span>
+            </div>
+
+            <!-- Mid-Right Branch: Healthcare & Volunteers -->
+            <div class="absolute top-[24%] right-[10%] sm:right-[16%] px-3 py-1 rounded-full bg-sage-900/75 backdrop-blur-xs text-sage-100 text-[10px] sm:text-xs font-semibold tracking-wide border border-sage-200/40 shadow-sm flex items-center gap-1.5 whitespace-nowrap">
+              <span>🌿</span>
+              <span>Healthcare &amp; Volunteers Branch</span>
+            </div>
+
+            <!-- Lower Sweeping Boughs: Family & Friends -->
+            <div class="absolute top-[38%] left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-stone-900/75 backdrop-blur-xs text-parchment-100 text-[10px] sm:text-xs font-semibold tracking-wide border border-stone-300/40 shadow-sm flex items-center gap-1.5 whitespace-nowrap">
+              <span>💛</span>
+              <span>Family &amp; Friends Boughs</span>
+            </div>
+          </div>
+
+          <!-- Interactive Hanging Letters Overlay Layer (Every Letter Hangs From Its Named Branch!) -->
           <div id="canopy-interactive-layer" class="relative z-10 flex-1 w-full min-h-[600px] sm:min-h-[680px]">
-            <!-- Dynamically populated with every letter hanging on branches -->
-          </div>
-
-          <!-- Subtle Bottom Prompt Bar Inside Sanctuary -->
-          <div class="relative z-20 bg-gradient-to-t from-stone-950/75 via-stone-900/35 to-transparent px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-white/95">
-            <p class="text-xs sm:text-sm font-medium flex items-center gap-2">
-              <span class="inline-block w-2 h-2 rounded-full bg-forgetmenot-200"></span>
-              <span id="canopy-count-label">All letters of memory hanging in the boughs</span>
-            </p>
-            <button onclick="openComposer(true)" class="text-xs sm:text-sm underline underline-offset-4 hover:text-amber-200 transition font-medium">
-              + Customize stationery &amp; hang a Letter of Memory
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- VIEW 2: MEMORY WALL / MASONRY ARCHIVE                                 -->
-    <!-- ===================================================================== -->
-    <section id="view-archive" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-      <!-- Archive Header & Controls -->
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-7">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-forgetmenot-700">ABCS-Healthcare Archive</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-ink-900">
-            The Memory Wall &amp; Reading Room
-          </h2>
-          <p class="text-sm text-ink-700 mt-1">
-            Every tribute, caregiver note, and family memory hanging on the tree, arranged for unhurried reading.
-          </p>
-        </div>
-
-        <!-- Search & Filter Pills -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          <div class="relative">
-            <svg class="w-4 h-4 text-ink-500 absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
-            </svg>
-            <input id="archive-search" type="text" oninput="renderArchive()"
-              placeholder="Search title, loved one, or words..."
-              class="w-full sm:w-64 pl-9 pr-4 py-2 rounded-full bg-white border border-stone-300/90 text-sm text-ink-900 placeholder:text-ink-500/70 focus:outline-none focus:ring-2 focus:ring-forgetmenot-500/40 focus:border-forgetmenot-500" />
-          </div>
-
+<!-- ... existing code ... -->
           <div id="archive-filters" class="flex flex-wrap items-center gap-1.5">
             <button data-filter="all" onclick="setArchiveFilter('all')"
               class="filter-pill px-3 py-1.5 rounded-full text-xs font-medium bg-ink-900 text-white transition">
-              All Memories
+              All Branches
             </button>
-            <button data-filter="custom" onclick="setArchiveFilter('custom')"
-              class="filter-pill px-3 py-1.5 rounded-full text-xs font-medium bg-white text-ink-700 border border-stone-300/80 hover:bg-amber-50 transition">
-              🎨 Custom Keepsakes
-            </button>
-            <button data-filter="presets" onclick="setArchiveFilter('presets')"
+            <button data-filter="patient" onclick="setArchiveFilter('patient')"
               class="filter-pill px-3 py-1.5 rounded-full text-xs font-medium bg-white text-ink-700 border border-stone-300/80 hover:bg-forgetmenot-50 transition">
-              💠 Event Templates
+              💠 Patients
+            </button>
+            <button data-filter="caregiver" onclick="setArchiveFilter('caregiver')"
+              class="filter-pill px-3 py-1.5 rounded-full text-xs font-medium bg-white text-ink-700 border border-stone-300/80 hover:bg-amber-50 transition">
+              🕯️ Caregivers
+            </button>
+            <button data-filter="family" onclick="setArchiveFilter('family')"
+              class="filter-pill px-3 py-1.5 rounded-full text-xs font-medium bg-white text-ink-700 border border-stone-300/80 hover:bg-rose-50 transition">
+              💛 Family &amp; Friends
+            </button>
+            <button data-filter="healthcare" onclick="setArchiveFilter('healthcare')"
+              class="filter-pill px-3 py-1.5 rounded-full text-xs font-medium bg-white text-ink-700 border border-stone-300/80 hover:bg-sage-50 transition">
+              🌿 Healthcare
             </button>
           </div>
         </div>
       </div>
-
-      <!-- Masonry Grid of Letters -->
-      <div id="archive-grid" class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
-        <!-- Letter Cards injected here -->
-      </div>
-
-      <!-- Empty Search State -->
-      <div id="archive-empty" class="hidden text-center py-16 px-4 bg-white/60 rounded-3xl border border-stone-200/80">
-        <p class="font-display text-2xl text-ink-900">No letters match your search</p>
-        <p class="text-sm text-ink-500 mt-1">Try clearing your filter or hang a new Letter of Memory on the tree.</p>
-        <button onclick="resetArchiveFilters()" class="mt-4 px-4 py-2 rounded-full bg-forgetmenot-700 text-white text-xs font-medium hover:bg-forgetmenot-900 transition">
-          Reset Filters
-        </button>
-      </div>
-    </section>
-  </main>
-
-  <!-- Campaign Footer -->
-  <footer class="mt-12 border-t border-stone-200/90 bg-white/70 py-6 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-500">
-      <div class="flex items-center gap-2.5 text-center sm:text-left">
-        <span class="text-base">💠</span>
-        <span>
-          <strong class="text-ink-900">ABCS-Healthcare</strong> • <em class="font-serif text-ink-700">Dementia: Letter of Memory</em> — Preserving love, dignity, and shared stories across generations.
-        </span>
-      </div>
-      <div class="flex items-center gap-4">
-        <button onclick="openAboutModal()" class="hover:text-forgetmenot-700 underline underline-offset-2 transition">About the Campaign</button>
-        <button onclick="openComposer(false)" class="font-semibold text-forgetmenot-700 hover:text-forgetmenot-900 transition">+ Write a Letter</button>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 1: UNLIMITED LETTER COMPOSER & CUSTOM TEMPLATE STUDIO           -->
-  <!-- ===================================================================== -->
-  <div id="composer-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-2 sm:p-4 bg-stone-950/65 backdrop-blur-xs">
-    <div class="bg-[#FAF6EF] w-full max-w-6xl max-h-[95vh] rounded-3xl shadow-2xl border border-stone-300 overflow-hidden flex flex-col">
-
-      <!-- Modal Header -->
-      <div class="px-5 sm:px-7 py-3.5 bg-white/95 border-b border-stone-200 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <span class="w-9 h-9 rounded-full bg-forgetmenot-100 text-forgetmenot-700 flex items-center justify-center text-base">
-            💠
-          </span>
-          <div>
-            <div class="text-[10px] font-bold uppercase tracking-widest text-forgetmenot-700">ABCS-Healthcare • Dementia: Letter of Memory</div>
-            <h3 class="font-display text-2xl font-semibold text-ink-900 leading-none">Write &amp; Hang a Letter of Memory</h3>
-          </div>
-        </div>
-        <button onclick="closeComposer()" aria-label="Close composer"
-          class="p-2 rounded-full text-ink-500 hover:text-ink-900 hover:bg-stone-200/70 transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 6 6 18" /><path d="m6 6 12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Two-Column Body: Left Form + Custom Template Studio / Right Dual Live Preview -->
-      <div class="flex-1 overflow-y-auto grid grid-cols-1 lg:grid-cols-12">
-
-        <!-- Left Column: Editor & Custom Template Studio -->
-        <form id="letter-form" onsubmit="handleLetterSubmit(event)" class="lg:col-span-6 p-5 sm:p-6 space-y-5 border-b lg:border-b-0 lg:border-r border-stone-200/90 bg-[#FAF6EF]">
-
-          <!-- Mode Tabs: 8 Built-In Memory Templates vs Custom Template Designer -->
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <label class="text-xs font-semibold uppercase tracking-wider text-ink-700">
-                1. Memory Stationery &amp; Hanging Tag (8 Themes)
-              </label>
-              <button type="button" id="toggle-studio-btn" onclick="toggleTemplateStudio()"
-                class="text-xs font-semibold px-3 py-1 rounded-full bg-forgetmenot-100 text-forgetmenot-900 border border-forgetmenot-300 hover:bg-forgetmenot-200/80 transition flex items-center gap-1.5">
-                <span>🎨</span>
-                <span id="toggle-studio-label">Customize Decoration &amp; Colors</span>
-              </button>
-            </div>
-
-            <!-- Preset & Saved Custom Templates Strip -->
-            <div id="presets-strip" class="grid grid-cols-2 sm:grid-cols-4 gap-2 max-h-44 overflow-y-auto pr-1">
-              <!-- Populated dynamically with 8 Memory Presets + Saved Custom Templates -->
-            </div>
-
-            <!-- EXPANDABLE CUSTOM TEMPLATE STUDIO -->
-            <div id="custom-template-studio" class="hidden mt-3 p-4 rounded-2xl bg-white border border-stone-300/90 shadow-sm space-y-4">
-              <div class="flex items-center justify-between border-b border-stone-200 pb-2.5">
-                <div>
-                  <h4 class="text-xs font-bold uppercase tracking-wider text-ink-900 flex items-center gap-1.5">
-                    <span>✨ Custom Keepsake &amp; Tree Tag Studio</span>
-                  </h4>
-                  <p class="text-[11px] text-ink-500">Tailor tag silhouette, ribbon bow, charms, textures &amp; complementary colors.</p>
-                </div>
-                <button type="button" onclick="saveCurrentCustomTemplate()"
-                  class="px-2.5 py-1 rounded-full bg-forgetmenot-700 hover:bg-forgetmenot-900 text-white text-[11px] font-medium transition shrink-0">
-                  + Save Template
-                </button>
-              </div>
-
-              <!-- A. Curated Complementary Color Harmonies (10 Palettes) -->
-              <div>
-                <div class="flex items-center justify-between mb-1.5">
-                  <span class="text-[11px] font-semibold text-ink-700">Complementary Color Harmonies (10)</span>
-                  <span id="active-harmony-name" class="text-[11px] text-forgetmenot-700 font-semibold">Forget-Me-Not &amp; Silver</span>
-                </div>
-                <div id="harmony-swatches" class="grid grid-cols-5 gap-1.5">
-                  <!-- Swatch buttons injected by JS -->
-                </div>
-
-                <!-- Fine-Tune Individual Hex Color Pickers -->
-                <div class="grid grid-cols-4 gap-2 mt-2.5 pt-2 border-t border-stone-100">
-                  <label class="flex flex-col items-center gap-1 text-[10px] text-ink-600 cursor-pointer">
-                    <input type="color" id="picker-paper" oninput="updateCustomColor('paperBg', this.value)"
-                      class="w-7 h-7 rounded-lg border border-stone-300 cursor-pointer bg-transparent p-0" />
-                    <span>Paper</span>
-                  </label>
-                  <label class="flex flex-col items-center gap-1 text-[10px] text-ink-600 cursor-pointer">
-                    <input type="color" id="picker-ink" oninput="updateCustomColor('inkColor', this.value)"
-                      class="w-7 h-7 rounded-lg border border-stone-300 cursor-pointer bg-transparent p-0" />
-                    <span>Ink</span>
-                  </label>
-                  <label class="flex flex-col items-center gap-1 text-[10px] text-ink-600 cursor-pointer">
-                    <input type="color" id="picker-accent" oninput="updateCustomColor('accentColor', this.value)"
-                      class="w-7 h-7 rounded-lg border border-stone-300 cursor-pointer bg-transparent p-0" />
-                    <span>Border</span>
-                  </label>
-                  <label class="flex flex-col items-center gap-1 text-[10px] text-ink-600 cursor-pointer">
-                    <input type="color" id="picker-ribbon" oninput="updateCustomColor('ribbonColor', this.value)"
-                      class="w-7 h-7 rounded-lg border border-stone-300 cursor-pointer bg-transparent p-0" />
-                    <span>Ribbon</span>
-                  </label>
-                </div>
-              </div>
-
-              <!-- B. Hanging Tag Shape & Ribbon Knot Decoration -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <span class="block text-[11px] font-semibold text-ink-700 mb-1.5">Hanging Tag Shape</span>
-                  <div id="tag-shape-options" class="grid grid-cols-2 gap-1.5">
-                    <!-- Tag shape buttons injected by JS -->
-                  </div>
-                </div>
-                <div>
-                  <span class="block text-[11px] font-semibold text-ink-700 mb-1.5">Ribbon &amp; Bow Style</span>
-                  <div id="ribbon-options" class="grid grid-cols-2 gap-1.5">
-                    <!-- Ribbon style buttons injected by JS -->
-                  </div>
-                </div>
-              </div>
-
-              <!-- C. Paper Surface Texture -->
-              <div>
-                <span class="block text-[11px] font-semibold text-ink-700 mb-1.5">Paper Texture &amp; Finish</span>
-                <div id="texture-options" class="grid grid-cols-3 sm:grid-cols-4 gap-1.5">
-                  <!-- Texture buttons injected by JS -->
-                </div>
-              </div>
-
-              <!-- D. Border & Corner Ornament -->
-              <div>
-                <span class="block text-[11px] font-semibold text-ink-700 mb-1.5">Frame &amp; Corner Flourish</span>
-                <div id="frame-options" class="grid grid-cols-3 gap-1.5">
-                  <!-- Frame buttons injected by JS -->
-                </div>
-              </div>
-
-              <!-- E. Memory Charms & Wax Seals (16 Options) -->
-              <div>
-                <span class="block text-[11px] font-semibold text-ink-700 mb-1.5">Memory Charm / Wax Seal Emblem (16)</span>
-                <div id="charm-options" class="grid grid-cols-8 gap-1.5">
-                  <!-- 16 Charm buttons injected by JS -->
-                </div>
-              </div>
-
-              <!-- F. Typography Pairing & Ruled Lines -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                <div>
-                  <span class="block text-[11px] font-semibold text-ink-700 mb-1.5">Typography Pairing</span>
-                  <select id="select-font-pairing" onchange="updateCustomProp('fontPairing', this.value)"
-                    class="w-full px-2.5 py-1.5 rounded-xl bg-stone-50 border border-stone-300 text-xs text-ink-900 focus:outline-none focus:border-forgetmenot-600">
-                    <option value="cormorant-lora">Cormorant &amp; Lora (Poetic Serif)</option>
-                    <option value="playfair-lora">Playfair &amp; Lora (Editorial Classic)</option>
-                    <option value="cormorant-sans">Cormorant &amp; Jakarta (Modern Literary)</option>
-                    <option value="sans-sans">Clean Humanist Sans</option>
-                  </select>
-                </div>
-                <div class="flex flex-col justify-end">
-                  <label class="flex items-center gap-2 text-xs text-ink-700 cursor-pointer py-1.5 px-2.5 rounded-xl bg-stone-50 border border-stone-200">
-                    <input type="checkbox" id="check-ruled-lines" checked onchange="updateCustomProp('ruledLines', this.checked)"
-                      class="rounded text-forgetmenot-700 focus:ring-forgetmenot-500" />
-                    <span>Subtle ruled writing lines</span>
-                  </label>
-                </div>
-              </div>
-            </div>
-          </div>
-
+<!-- ... existing code ... -->
           <!-- Author & Recipient Row -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
@@ -827,131 +83,46 @@
             </div>
           </div>
 
+          <!-- Named Tree Branch Selector -->
+          <div>
+            <label class="block text-xs font-semibold text-ink-700 mb-1.5">
+              2. Choose Which Tree Branch to Hang On <span class="text-rose-600">*</span>
+            </label>
+            <div id="branch-selector-group" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button type="button" data-branch="patient" onclick="selectBranchRole('patient')"
+                class="branch-role-btn px-2.5 py-2 rounded-xl text-left border transition bg-white border-stone-300/90 hover:bg-forgetmenot-50">
+                <div class="text-xs font-bold text-ink-900">💠 Patient</div>
+                <div class="text-[10px] text-ink-500 leading-tight mt-0.5">Living with dementia</div>
+              </button>
+              <button type="button" data-branch="caregiver" onclick="selectBranchRole('caregiver')"
+                class="branch-role-btn px-2.5 py-2 rounded-xl text-left border transition bg-white border-stone-300/90 hover:bg-amber-50">
+                <div class="text-xs font-bold text-ink-900">🕯️ Caregiver</div>
+                <div class="text-[10px] text-ink-500 leading-tight mt-0.5">Spouse, nurse, aide</div>
+              </button>
+              <button type="button" data-branch="family" onclick="selectBranchRole('family')"
+                class="branch-role-btn px-2.5 py-2 rounded-xl text-left border transition bg-white border-stone-300/90 hover:bg-rose-50">
+                <div class="text-xs font-bold text-ink-900">💛 Family / Friend</div>
+                <div class="text-[10px] text-ink-500 leading-tight mt-0.5">Children, loved ones</div>
+              </button>
+              <button type="button" data-branch="healthcare" onclick="selectBranchRole('healthcare')"
+                class="branch-role-btn px-2.5 py-2 rounded-xl text-left border transition bg-white border-stone-300/90 hover:bg-sage-50">
+                <div class="text-xs font-bold text-ink-900">🌿 Healthcare</div>
+                <div class="text-[10px] text-ink-500 leading-tight mt-0.5">ABCS team, volunteer</div>
+              </button>
+            </div>
+          </div>
+
           <!-- Letter Title -->
           <div>
             <label for="input-title" class="block text-xs font-semibold text-ink-700 mb-1">
               Memory Title / Heading <span class="text-rose-600">*</span>
             </label>
-            <input id="input-title" type="text" required maxlength="110" oninput="updateLivePreview()"
-              placeholder="e.g., The Sunday Morning Tea &amp; Stories You Taught Me"
-              class="w-full px-3.5 py-2 rounded-xl bg-white border border-stone-300 text-sm text-ink-900 font-medium focus:outline-none focus:ring-2 focus:ring-forgetmenot-500/40 focus:border-forgetmenot-600" />
-          </div>
-
-          <!-- Unlimited Length Letter Body -->
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-              <label for="input-body" class="text-xs font-semibold text-ink-700">
-                Your Letter of Memory <span class="text-rose-600">*</span>
-              </label>
-              <span id="word-counter" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-forgetmenot-100 text-forgetmenot-900 border border-forgetmenot-200">
-                No word limit • 0 words • 0 characters
-              </span>
-            </div>
-            <textarea id="input-body" required rows="7" oninput="updateLivePreview()"
-              placeholder="Share a cherished memory, a story from years past, words of comfort for someone living with dementia, or gratitude for a caregiver. There is no word limit—take all the space your heart needs..."
-              class="w-full px-4 py-3 rounded-2xl bg-white border border-stone-300 text-sm font-serif text-ink-900 leading-relaxed focus:outline-none focus:ring-2 focus:ring-forgetmenot-500/40 focus:border-forgetmenot-600 resize-y"></textarea>
-          </div>
-
-          <!-- Submit Actions -->
-          <div class="pt-1 flex flex-wrap items-center justify-between gap-3">
-            <span class="text-xs text-ink-500">Hangs immediately on the Memory Tree</span>
-            <div class="flex items-center gap-2.5">
-              <button type="button" onclick="closeComposer()"
-                class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium text-ink-700 hover:bg-stone-200/70 transition">
-                Cancel
-              </button>
-              <button type="submit"
-                class="px-5 py-2.5 rounded-full bg-forgetmenot-700 hover:bg-forgetmenot-900 text-white text-xs sm:text-sm font-medium shadow-md hover:shadow-lg transition flex items-center gap-2">
-                <span>Hang Memory on Tree</span>
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </form>
-
-        <!-- Right Column: Dual Live Preview (Hanging Tree Tag + Full Stationery Sheet) -->
-        <div class="lg:col-span-6 p-5 sm:p-6 bg-stone-200/60 flex flex-col gap-4">
-
-          <!-- Top Preview: How It Hangs on the Message Tree -->
-          <div class="bg-gradient-to-b from-[#D7E4F2] to-[#EDE5D2] rounded-2xl p-4 border border-stone-300/80 relative overflow-hidden">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-[11px] font-semibold uppercase tracking-wider text-forgetmenot-900/85">1. How Your Tag Hangs on the Branch</span>
-              <span id="preview-template-label" class="text-[11px] font-semibold text-forgetmenot-900 bg-white/85 px-2.5 py-0.5 rounded-full">💠 Forget-Me-Not Tribute</span>
-            </div>
-
-            <!-- Stylized Branch Segment with Blossom Accent -->
-            <div class="relative w-3/4 mx-auto h-2.5 rounded-full bg-[#5C4636] shadow-xs mt-2 flex items-center justify-between px-3">
-              <span class="text-[11px] -mt-2 select-none">💠</span>
-              <span class="text-[11px] -mt-2 select-none">🌿</span>
-            </div>
-
-            <!-- Live Hanging Tag Preview -->
-            <div id="live-tree-tag-preview" class="flex justify-center pt-0 pb-1">
-              <!-- Rendered dynamically by buildHangingTagInnerHTML() -->
-            </div>
-          </div>
-
-          <!-- Bottom Preview: Full Unfolded Stationery Sheet -->
-          <div class="flex-1 flex flex-col min-h-[320px]">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-semibold uppercase tracking-wider text-ink-600">2. Full Unfolded Letter Stationery</span>
-              <span class="text-[11px] text-ink-500">Expands infinitely for any length</span>
-            </div>
-
-            <div id="live-preview-sheet" class="flex-1 rounded-2xl p-6 sm:p-7 transition-all duration-300 overflow-y-auto max-h-[400px] relative">
-              <!-- Frame & Corner Motifs -->
-              <div id="preview-frame-overlay" class="pointer-events-none"></div>
-
-              <div class="relative z-10">
-                <div class="flex items-center justify-between text-[11px] uppercase tracking-widest opacity-65 font-sans mb-1">
-                  <span id="preview-date">December 6, 2026</span>
-                  <span>ABCS-Healthcare • Letter of Memory</span>
-                </div>
-                <h4 id="preview-title" class="text-2xl sm:text-3xl font-semibold leading-snug mb-2">
-                  Your Memory Title Will Appear Here
-                </h4>
-                <p id="preview-recipient" class="italic text-sm opacity-80 mb-4">
-                  In loving memory &amp; honor,
-                </p>
-
-                <div id="preview-ornament" class="mb-4"></div>
-
-                <div id="preview-body" class="text-[15px] leading-[32px] whitespace-pre-wrap break-words min-h-[140px] opacity-95">
-                  Start typing on the left to watch your words settle onto your chosen stationery. Whether you share a brief blessing or a multi-page family story, the paper expands effortlessly to hold every word...
-                </div>
-
-                <div class="mt-7 pt-4 border-t border-current/15 flex items-end justify-between">
-                  <div>
-                    <p class="italic text-xs opacity-70">Written with love &amp; remembrance,</p>
-                    <p id="preview-author" class="text-xl font-semibold mt-0.5">Your Name</p>
-                  </div>
-                  <div id="preview-seal" class="w-11 h-11 rounded-full flex items-center justify-center text-base shadow-md">
-                    💠
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 2: FULL STATIONERY READER MODAL                                 -->
-  <!-- ===================================================================== -->
-  <div id="reader-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-stone-950/65 backdrop-blur-xs">
-    <div id="reader-sheet" class="w-full max-w-3xl max-h-[90vh] rounded-3xl overflow-hidden flex flex-col transition-all duration-300 relative">
-
-      <!-- Decorative Inner Frame Overlay -->
-      <div id="reader-frame-overlay" class="pointer-events-none"></div>
-
+<!-- ... existing code ... -->
       <!-- Reader Top Bar -->
       <div class="relative z-10 px-6 sm:px-9 pt-6 pb-4 flex items-start justify-between gap-4 border-b border-current/10">
         <div>
           <div class="flex flex-wrap items-center gap-2 text-xs opacity-80 mb-1.5">
+            <span id="reader-branch-badge" class="px-2.5 py-0.5 rounded-full font-semibold bg-current/10">💛 Family &amp; Friends Branch</span>
             <span id="reader-badge" class="px-2.5 py-0.5 rounded-full font-medium">💠 Forget-Me-Not Tribute</span>
             <span>•</span>
             <span id="reader-date">December 6, 2026</span>
@@ -959,414 +130,7 @@
             <span id="reader-wordcount">0 words</span>
           </div>
           <h3 id="reader-title" class="text-2xl sm:text-4xl font-semibold leading-tight">
-            Letter Title
-          </h3>
-        </div>
-        <button onclick="closeReader()" aria-label="Close letter"
-          class="p-2 rounded-full bg-current/10 hover:bg-current/20 transition shrink-0">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 6 6 18" /><path d="m6 6 12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Scrollable Letter Content -->
-      <div class="relative z-10 px-6 sm:px-10 py-6 overflow-y-auto flex-1">
-        <div id="reader-ornament" class="mb-5"></div>
-
-        <p id="reader-recipient" class="italic text-base sm:text-lg opacity-85 mb-5">
-          In loving honor,
-        </p>
-
-        <div id="reader-body" class="text-base sm:text-[17px] leading-[32px] whitespace-pre-wrap break-words">
-          <!-- Full unlimited letter text rendered cleanly -->
-        </div>
-
-        <!-- Sign-off & Wax Seal Footer -->
-        <div class="mt-10 pt-6 border-t border-current/15 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <p class="italic text-sm opacity-75">Penned with love by</p>
-            <p id="reader-author" class="text-2xl font-semibold mt-0.5">Author Name</p>
-            <p class="text-[11px] opacity-60 mt-1">ABCS-Healthcare • Dementia: Letter of Memory</p>
-          </div>
-          <div class="flex items-center gap-3">
-            <button id="reader-delete-btn" onclick="deleteCurrentLetter()"
-              class="hidden text-xs px-3 py-1.5 rounded-full border border-rose-400/60 text-rose-600 bg-white/80 hover:bg-rose-50 transition">
-              Remove from Tree
-            </button>
-            <div id="reader-seal" class="w-12 h-12 rounded-full flex items-center justify-center text-lg shadow-md">
-              💠
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 3: ABOUT ABCS-HEALTHCARE & DEMENTIA: LETTER OF MEMORY           -->
-  <!-- ===================================================================== -->
-  <div id="about-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/65 backdrop-blur-xs">
-    <div class="bg-[#FDFBF7] w-full max-w-xl rounded-3xl shadow-2xl border border-stone-300 overflow-hidden p-6 sm:p-8 relative">
-      <button onclick="closeAboutModal()" aria-label="Close about modal"
-        class="absolute top-5 right-5 p-2 rounded-full text-ink-500 hover:text-ink-900 hover:bg-stone-200/70 transition">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M18 6 6 18" /><path d="m6 6 12 12" />
-        </svg>
-      </button>
-
-      <div class="flex items-center gap-3.5 mb-4">
-        <div class="w-16 h-16 rounded-full bg-[#F4F4F4] border-2 border-stone-300 overflow-hidden shadow-xs shrink-0 flex items-center justify-center">
-          <img src="ABCS%20logo%20tr%C3%B2n.jpg" alt="ABCS - Healthcare Logo" class="w-full h-full object-cover rounded-full"
-            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-2xl">💠</span>
-        </div>
-        <div>
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-forgetmenot-100 text-forgetmenot-900 text-[11px] font-semibold mb-1">
-            <span>Anatomy • Biology • Chemistry • Science</span>
-          </div>
-          <h3 class="font-display text-2xl sm:text-3xl font-semibold text-ink-900 leading-tight">
-            ABCS - HEALTHCARE
-          </h3>
-          <p class="text-xs font-semibold text-forgetmenot-700">Dementia: Letter of Memory</p>
-        </div>
-      </div>
-
-      <div class="mt-3 space-y-3 text-sm text-ink-700 leading-relaxed font-serif">
-
-      <div class="mt-6 pt-4 border-t border-stone-200 flex flex-wrap items-center justify-between gap-3">
-        <button onclick="closeAboutModal()" class="px-4 py-2 rounded-full text-xs font-medium text-ink-700 hover:bg-stone-200/70 transition">
-          Return to Tree
-        </button>
-        <button onclick="closeAboutModal(); openComposer(false);"
-          class="px-5 py-2.5 rounded-full bg-forgetmenot-700 hover:bg-forgetmenot-900 text-white text-xs sm:text-sm font-medium shadow transition">
-          Write a Letter of Memory →
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // =========================================================================
-    // DATA, COMPLEMENTARY COLOR HARMONIES & CUSTOM TEMPLATE CONFIGURATION
-    // =========================================================================
-    const STORAGE_KEY = 'abcs_dementia_memory_letters_v1';
-    const CUSTOM_TPL_STORAGE_KEY = 'abcs_dementia_saved_templates_v1';
-
-    // 10 Curated Complementary Color Palettes
-    const COLOR_HARMONIES = [
-      {
-        id: 'forgetmenot-silver',
-        name: 'Forget-Me-Not & Silver',
-        paperBg: '#F4F7FD',
-        inkColor: '#1E2A44',
-        accentColor: '#4B72C2',
-        ribbonColor: '#3B599E'
-      },
-      {
-        id: 'sage-terracotta',
-        name: 'Sage & Terracotta',
-        paperBg: '#F6F9F4',
-        inkColor: '#233025',
-        accentColor: '#C26D53',
-        ribbonColor: '#B85D43'
-      },
-      {
-        id: 'midnight-gold',
-        name: 'Candlelight Indigo & Gold',
-        paperBg: '#171E33',
-        inkColor: '#F5EFE2',
-        accentColor: '#E0B458',
-        ribbonColor: '#D4A243'
-      },
-      {
-        id: 'golden-amber',
-        name: 'Golden Hour & Apricot',
-        paperBg: '#FEF8EE',
-        inkColor: '#3B2818',
-        accentColor: '#C97B2B',
-        ribbonColor: '#B8651B'
-      },
-      {
-        id: 'sakura-moss',
-        name: 'Cherry Blossom & Moss',
-        paperBg: '#FDF4F6',
-        inkColor: '#382229',
-        accentColor: '#C96E84',
-        ribbonColor: '#5B7A5E'
-      },
-      {
-        id: 'lavender-plum',
-        name: 'Lavender & Plum',
-        paperBg: '#F7F4FC',
-        inkColor: '#2E1F42',
-        accentColor: '#8B68B8',
-        ribbonColor: '#7652A3'
-      },
-      {
-        id: 'ivory-crimson',
-        name: 'Warm Ivory & Crimson',
-        paperBg: '#FCF7ED',
-        inkColor: '#2C211B',
-        accentColor: '#9E2A2B',
-        ribbonColor: '#9E2A2B'
-      },
-      {
-        id: 'ocean-amber',
-        name: 'Ocean Mist & Amber',
-        paperBg: '#F1F7F9',
-        inkColor: '#1B313B',
-        accentColor: '#C98332',
-        ribbonColor: '#3B7A8C'
-      },
-      {
-        id: 'forest-champagne',
-        name: 'Deep Pine & Champagne',
-        paperBg: '#1B2E24',
-        inkColor: '#F4EFE4',
-        accentColor: '#D8B979',
-        ribbonColor: '#C7A35E'
-      },
-      {
-        id: 'periwinkle-gold',
-        name: 'Periwinkle & Warm Gold',
-        paperBg: '#EEF3FC',
-        inkColor: '#222B45',
-        accentColor: '#C49238',
-        ribbonColor: '#4E73BE'
-      }
-    ];
-
-    const TEXTURES = [
-      { id: 'texture-forgetmenot', label: 'Forget-Me-Not Mist' },
-      { id: 'texture-botanical', label: 'Botanical Vellum' },
-      { id: 'texture-linen', label: 'Laid Linen' },
-      { id: 'texture-deckled', label: 'Antique Deckled' },
-      { id: 'texture-cotton', label: 'Smooth Cotton' },
-      { id: 'texture-starry', label: 'Candlelight Grain' },
-      { id: 'texture-kraft', label: 'Warm Kraft' }
-    ];
-
-    const FRAMES = [
-      { id: 'forgetmenot', label: 'Forget-Me-Not Bloom', glyph: '💠 ✦ 💠' },
-      { id: 'botanical', label: 'Botanical Vines', glyph: '✿ 🌿 ✿' },
-      { id: 'double', label: 'Double Hairline', glyph: '❖ ── ❖' },
-      { id: 'celestial', label: 'Candlelight Stars', glyph: '🕯️ ✦ 🕯️' },
-      { id: 'filigree', label: 'Heirloom Filigree', glyph: '❦ ✒ ❦' },
-      { id: 'stitched', label: 'Keepsake Stitch', glyph: '✂ ┄ ✂' }
-    ];
-
-    const TAG_SHAPES = [
-      { id: 'tag-shape-classic', label: 'Classic Card' },
-      { id: 'tag-shape-arch', label: 'Cathedral Arch' },
-      { id: 'tag-shape-bookmark', label: 'Ribbon Banner' },
-      { id: 'tag-shape-scroll', label: 'Rolled Scroll' }
-    ];
-
-    const RIBBONS = [
-      { id: 'silk-bow', label: 'Silk + Bow', width: 'w-1.5', style: 'solid', hasBow: true },
-      { id: 'silk', label: 'Silk Ribbon', width: 'w-1.5', style: 'solid', hasBow: false },
-      { id: 'twine', label: 'Twine Cord', width: 'w-0.5', style: 'dashed', hasBow: false },
-      { id: 'gold-bow', label: 'Gold + Bow', width: 'w-0.5', style: 'solid', hasBow: true }
-    ];
-
-    // 16 Memory & Remembrance Charms
-    const CHARMS = [
-      '💠', '🕯️', '🌿', '🌸', '🕊️', '💌', '💛', '🦋',
-      '⏳', '✨', '🌙', '🗝️', '🍂', '☀️', '🎶', '🪶'
-    ];
-
-    // Meaningful Dementia-Remembrance Flower & Keepsake Labels shown on hanging tree tags
-    // (Keeps the full letter text private inside until clicked!)
-    const TREE_FLOWER_TRIBUTES = [
-      { flower: 'Forget-Me-Not', meaning: 'Enduring Remembrance', icon: '💠' },
-      { flower: 'Purple Iris', meaning: 'Wisdom & Hope', icon: '🪻' },
-      { flower: 'White Lily', meaning: 'Peace & Devotion', icon: '🤍' },
-      { flower: 'Rosemary Sprig', meaning: 'For Remembrance', icon: '🌿' },
-      { flower: 'Cherry Blossom', meaning: 'Precious Moments', icon: '🌸' },
-      { flower: 'Golden Sunflower', meaning: 'Warmth & Light', icon: '🌻' },
-      { flower: 'Lavender Bloom', meaning: 'Calm & Grace', icon: '💜' },
-      { flower: 'Morning Glory', meaning: 'Affection & Care', icon: '🌺' },
-      { flower: 'White Dove Orchid', meaning: 'Gentle Spirit', icon: '🕊️' },
-      { flower: 'Autumn Maple Leaf', meaning: 'Lifelong Roots', icon: '🍂' },
-      { flower: 'Candlelight Jasmine', meaning: 'Guiding Light', icon: '🕯️' },
-      { flower: 'Marigold Blossom', meaning: 'Cherished Legacy', icon: '🌼' }
-    ];
-
-    function getTreeFlowerTribute(letter, design) {
-      // Derive a deterministic, meaningful flower emblem from the letter's charm or title
-      const seedStr = `${letter.id || ''}-${letter.title || ''}-${design.charm || ''}`;
-      let hash = 0;
-      for (let i = 0; i < seedStr.length; i++) {
-        hash = ((hash << 5) - hash) + seedStr.charCodeAt(i);
-        hash |= 0;
-      }
-      const fallback = TREE_FLOWER_TRIBUTES[Math.abs(hash) % TREE_FLOWER_TRIBUTES.length];
-
-      // Map specific chosen charms to their matching symbolic flower/tribute
-      const charmMap = {
-        '💠': { flower: 'Forget-Me-Not', meaning: 'Enduring Remembrance', icon: '💠' },
-        '🌿': { flower: 'Rosemary Sprig', meaning: 'For Remembrance', icon: '🌿' },
-        '🌸': { flower: 'Cherry Blossom', meaning: 'Precious Moments', icon: '🌸' },
-        '🕯️': { flower: 'Candlelight Jasmine', meaning: 'Guiding Light', icon: '🕯️' },
-        '☀️': { flower: 'Golden Sunflower', meaning: 'Warmth & Light', icon: '☀️' },
-        '🦋': { flower: 'Lavender & Monarch', meaning: 'Gentle Grace', icon: '🦋' },
-        '🕊️': { flower: 'White Peace Lily', meaning: 'Serenity & Love', icon: '🕊️' },
-        '🍂': { flower: 'Autumn Maple Leaf', meaning: 'Lifelong Roots', icon: '🍂' },
-        '💛': { flower: 'Yellow Daffodil', meaning: 'Hope & Renewal', icon: '💛' }
-      };
-
-      return charmMap[design.charm] || {
-        flower: fallback.flower,
-        meaning: fallback.meaning,
-        icon: design.charm || fallback.icon
-      };
-    }
-
-    const FONT_PAIRINGS = {
-      'cormorant-lora': {
-        heading: "'Cormorant Garamond', Georgia, serif",
-        body: "'Lora', Georgia, serif"
-      },
-      'playfair-lora': {
-        heading: "'Playfair Display', Georgia, serif",
-        body: "'Lora', Georgia, serif"
-      },
-      'cormorant-sans': {
-        heading: "'Cormorant Garamond', Georgia, serif",
-        body: "'Plus Jakarta Sans', system-ui, sans-serif"
-      },
-      'sans-sans': {
-        heading: "'Plus Jakarta Sans', system-ui, sans-serif",
-        body: "'Plus Jakarta Sans', system-ui, sans-serif"
-      }
-    };
-
-    // 8 Built-In Memory & Botanical Templates
-    const BUILTIN_TEMPLATES = {
-      forgetmenot: {
-        id: 'forgetmenot',
-        name: 'Forget-Me-Not Tribute',
-        isCustom: false,
-        paperBg: '#F4F7FD',
-        inkColor: '#1E2A44',
-        accentColor: '#4B72C2',
-        ribbonColor: '#3B599E',
-        texture: 'texture-forgetmenot',
-        frame: 'forgetmenot',
-        tagShape: 'tag-shape-arch',
-        ribbonStyle: 'silk-bow',
-        charm: '💠',
-        fontPairing: 'cormorant-lora',
-        ruledLines: true
-      },
-      garden: {
-        id: 'garden',
-        name: 'Garden of Remembrance',
-        isCustom: false,
-        paperBg: '#F6F9F4',
-        inkColor: '#233025',
-        accentColor: '#5C7C62',
-        ribbonColor: '#5C7C62',
-        texture: 'texture-botanical',
-        frame: 'botanical',
-        tagShape: 'tag-shape-classic',
-        ribbonStyle: 'silk',
-        charm: '🌿',
-        fontPairing: 'cormorant-lora',
-        ruledLines: true
-      },
-      tree: {
-        id: 'tree',
-        name: 'Message Tree Keepsake',
-        isCustom: false,
-        paperBg: '#FCF7EC',
-        inkColor: '#2E2218',
-        accentColor: '#B87A3D',
-        ribbonColor: '#9E2A2B',
-        texture: 'texture-kraft',
-        frame: 'double',
-        tagShape: 'tag-shape-bookmark',
-        ribbonStyle: 'twine',
-        charm: '🍂',
-        fontPairing: 'cormorant-lora',
-        ruledLines: true
-      },
-      candlelight: {
-        id: 'candlelight',
-        name: 'Candlelight Vigil',
-        isCustom: false,
-        paperBg: '#171E33',
-        inkColor: '#F5EFE2',
-        accentColor: '#E0B458',
-        ribbonColor: '#E0B458',
-        texture: 'texture-starry',
-        frame: 'celestial',
-        tagShape: 'tag-shape-arch',
-        ribbonStyle: 'gold-bow',
-        charm: '🕯️',
-        fontPairing: 'playfair-lora',
-        ruledLines: true
-      },
-      goldenhour: {
-        id: 'goldenhour',
-        name: 'Golden Hour Memory',
-        isCustom: false,
-        paperBg: '#FEF8EE',
-        inkColor: '#3B2818',
-        accentColor: '#C97B2B',
-        ribbonColor: '#B8651B',
-        texture: 'texture-deckled',
-        frame: 'double',
-        tagShape: 'tag-shape-scroll',
-        ribbonStyle: 'gold-bow',
-        charm: '☀️',
-        fontPairing: 'cormorant-lora',
-        ruledLines: true
-      },
-      lavender: {
-        id: 'lavender',
-        name: 'Pressed Lavender & Linen',
-        isCustom: false,
-        paperBg: '#F7F4FC',
-        inkColor: '#2E1F42',
-        accentColor: '#8B68B8',
-        ribbonColor: '#7652A3',
-        texture: 'texture-linen',
-        frame: 'botanical',
-        tagShape: 'tag-shape-classic',
-        ribbonStyle: 'silk-bow',
-        charm: '🦋',
-        fontPairing: 'cormorant-lora',
-        ruledLines: true
-      },
-      vintage: {
-        id: 'vintage',
-        name: 'Heirloom Vintage Letter',
-        isCustom: false,
-        paperBg: '#F7EFE0',
-        inkColor: '#2B2019',
-        accentColor: '#9E2A2B',
-        ribbonColor: '#9E2A2B',
-        texture: 'texture-linen',
-        frame: 'filigree',
-        tagShape: 'tag-shape-scroll',
-        ribbonStyle: 'silk',
-        charm: '💌',
-        fontPairing: 'playfair-lora',
-        ruledLines: true
-      },
-      sakura: {
-        id: 'sakura',
-        name: 'Cherry Blossom Hope',
-        isCustom: false,
-        paperBg: '#FDF4F6',
-        inkColor: '#382229',
-        accentColor: '#C96E84',
-        ribbonColor: '#C96E84',
-        texture: 'texture-cotton',
-        frame: 'botanical',
-        tagShape: 'tag-shape-bookmark',
+<!-- ... existing code ... -->
         ribbonStyle: 'silk-bow',
         charm: '🌸',
         fontPairing: 'cormorant-lora',
@@ -1374,32 +138,63 @@
       }
     };
 
-    // Multi-tiered branch coordinates so ALL letters hang naturally across the tree
-    const TREE_BRANCH_SLOTS = [
-      // Tier 1: Upper Crown Boughs
-      { x: '34%', y: '18%', sway: 'sway-slow', cordH: 'h-7' },
-      { x: '48%', y: '15%', sway: 'sway-medium', cordH: 'h-8' },
-      { x: '62%', y: '16%', sway: 'sway-gentle', cordH: 'h-7' },
-      { x: '75%', y: '19%', sway: 'sway-slow', cordH: 'h-8' },
-      // Tier 2: Mid-Canopy Sweeping Branches
-      { x: '22%', y: '31%', sway: 'sway-medium', cordH: 'h-9' },
-      { x: '36%', y: '29%', sway: 'sway-gentle', cordH: 'h-7' },
-      { x: '52%', y: '27%', sway: 'sway-slow', cordH: 'h-8' },
-      { x: '67%', y: '29%', sway: 'sway-medium', cordH: 'h-7' },
-      { x: '81%', y: '32%', sway: 'sway-slow', cordH: 'h-9' },
-      // Tier 3: Wide Lower Boughs (Eye-Level)
-      { x: '15%', y: '46%', sway: 'sway-slow', cordH: 'h-9' },
-      { x: '29%', y: '43%', sway: 'sway-medium', cordH: 'h-8' },
-      { x: '43%', y: '42%', sway: 'sway-gentle', cordH: 'h-7' },
-      { x: '59%', y: '42%', sway: 'sway-slow', cordH: 'h-8' },
-      { x: '73%', y: '44%', sway: 'sway-medium', cordH: 'h-9' },
-      { x: '87%', y: '47%', sway: 'sway-gentle', cordH: 'h-8' }
-    ];
+    // Named Branch Zones for Dementia Community Roles
+    const BRANCH_ZONES = {
+      patient: {
+        id: 'patient',
+        label: 'Patients & Loved Ones Branch',
+        shortLabel: 'Patient Branch',
+        icon: '💠',
+        slots: [
+          { x: '36%', y: '16%', sway: 'sway-slow', cordH: 'h-7' },
+          { x: '50%', y: '15%', sway: 'sway-medium', cordH: 'h-8' },
+          { x: '64%', y: '16%', sway: 'sway-gentle', cordH: 'h-7' },
+          { x: '76%', y: '19%', sway: 'sway-slow', cordH: 'h-8' }
+        ]
+      },
+      caregiver: {
+        id: 'caregiver',
+        label: 'Caregivers Branch',
+        shortLabel: 'Caregiver Branch',
+        icon: '🕯️',
+        slots: [
+          { x: '19%', y: '29%', sway: 'sway-medium', cordH: 'h-8' },
+          { x: '32%', y: '28%', sway: 'sway-gentle', cordH: 'h-7' },
+          { x: '45%', y: '27%', sway: 'sway-slow', cordH: 'h-8' }
+        ]
+      },
+      healthcare: {
+        id: 'healthcare',
+        label: 'Healthcare & Volunteers Branch',
+        shortLabel: 'Healthcare Branch',
+        icon: '🌿',
+        slots: [
+          { x: '60%', y: '27%', sway: 'sway-medium', cordH: 'h-7' },
+          { x: '73%', y: '28%', sway: 'sway-slow', cordH: 'h-8' },
+          { x: '85%', y: '31%', sway: 'sway-gentle', cordH: 'h-8' }
+        ]
+      },
+      family: {
+        id: 'family',
+        label: 'Family & Friends Boughs',
+        shortLabel: 'Family & Friends',
+        icon: '💛',
+        slots: [
+          { x: '15%', y: '44%', sway: 'sway-slow', cordH: 'h-8' },
+          { x: '29%', y: '43%', sway: 'sway-medium', cordH: 'h-7' },
+          { x: '43%', y: '42%', sway: 'sway-gentle', cordH: 'h-7' },
+          { x: '58%', y: '42%', sway: 'sway-slow', cordH: 'h-8' },
+          { x: '72%', y: '43%', sway: 'sway-medium', cordH: 'h-8' },
+          { x: '86%', y: '45%', sway: 'sway-gentle', cordH: 'h-7' }
+        ]
+      }
+    };
 
-    // Heartfelt Sample Letters for ABCS-Healthcare | Dementia: Letter of Memory
+    // Heartfelt Sample Letters Assigned to Each Named Branch
     const SAMPLE_LETTERS = [
       {
         id: 'sample-1',
+        branch: 'family',
         templateName: 'Forget-Me-Not Tribute',
         isUserCreated: false,
         design: { ...BUILTIN_TEMPLATES.forgetmenot },
@@ -1417,27 +212,29 @@ Dementia may have gently blurred the names of streets and the dates on the calen
       },
       {
         id: 'sample-2',
+        branch: 'patient',
         templateName: 'Golden Hour Memory',
         isUserCreated: false,
         design: { ...BUILTIN_TEMPLATES.goldenhour },
-        author: 'David & Claire Miller',
-        recipient: 'Dad (Arthur Miller, Retired Carpenter)',
-        title: 'The Cedar Bookcase in Every One of Our Homes',
+        author: 'Arthur Miller (Living with Early-Stage Alzheimer’s)',
+        recipient: 'My Wife, Children & Grandchildren',
+        title: 'Even When Names Slip, I Always Know Who I Love',
         date: 'December 3, 2026',
-        body: `Dear Dad,
+        body: `To my dearest family,
 
-You spent forty years building things meant to outlast storms—oak dining tables, porch swings, and the tall cedar bookcase that still stands in my living room today.
+Sometimes when we sit around the dinner table, I pause for a second longer before speaking because a word is hiding just out of reach. I see the gentle patience in your eyes when you wait for me without rushing.
 
-When you were diagnosed with Alzheimer's three years ago, we worried about all the things you might slowly lose. What we did not expect was how clearly your hands still remember kindness. Whenever Mom looks tired, you reach over and pat her sleeve just like you have for fifty-two years. Whenever the grandkids visit, you beam with pure, unguarded joy.
+I want to write this down while the morning is bright and clear: even on days when I forget what we ate for breakfast or where I left my glasses, I never forget how deeply you love me—and I never forget how proud I am to be your husband, father, and grandfather.
 
-You taught us how to measure twice, be patient with rough grain, and care for the people under our roof. Now it is our privilege to be your steady shelter.`
+Thank you for walking beside me with kindness instead of hurry. Every laugh we share today is a treasure I carry in my heart.`
       },
       {
         id: 'sample-3',
+        branch: 'caregiver',
         templateName: 'Candlelight Vigil',
         isUserCreated: false,
         design: { ...BUILTIN_TEMPLATES.candlelight },
-        author: 'Nurse Elena Rostova, RN — ABCS-Healthcare Memory Care Team',
+        author: 'Nurse Elena Rostova, RN — Dementia Caregiver',
         recipient: 'Every Family Caregiver Walking the Long Night',
         title: 'A Lantern Lit for the Caregivers Who Never Stop Loving',
         date: 'December 4, 2026',
@@ -1445,14 +242,15 @@ You taught us how to measure twice, be patient with rough grain, and care for th
 
 We see the quiet heroics that happen behind closed doors—the same question answered gently for the tenth time with a smile, the favorite cardigan laid out each morning, the patience required when evening confusion settles in.
 
-Please remember that you do not have to carry this journey alone. Even when your loved one cannot say "thank you" in words, their nervous system feels your safety, your tone of voice, and your tenderness. Tonight we light this candle on the ABCS-Healthcare Memory Tree for you.`
+Please remember that you do not have to carry this journey alone. Even when your loved one cannot say "thank you" in words, their nervous system feels your safety, your tone of voice, and your tenderness. Tonight we light this candle on the Caregivers Branch for you.`
       },
       {
         id: 'sample-4',
+        branch: 'family',
         templateName: 'Heirloom Vintage Letter',
         isUserCreated: false,
         design: { ...BUILTIN_TEMPLATES.vintage },
-        author: 'Thomas Henderson',
+        author: 'Thomas Henderson (Husband)',
         recipient: 'My Wife, Evelyn — On Our 48th Anniversary',
         title: 'Keeping Our Shared Diary Until You Remember for Both of Us',
         date: 'December 5, 2026',
@@ -1471,16 +269,17 @@ Thomas`
       },
       {
         id: 'sample-5',
+        branch: 'healthcare',
         templateName: 'Cherry Blossom Hope',
         isUserCreated: false,
         design: { ...BUILTIN_TEMPLATES.sakura },
-        author: 'Dr. Kenji Sato — ABCS-Healthcare Community Outreach',
-        recipient: 'All Residents, Families & Volunteers of Letter of Memory',
+        author: 'Dr. Kenji Sato — ABCS-Healthcare Community Team',
+        recipient: 'All Patients, Caregivers & Volunteers',
         title: 'Why Every Memory Hung on This Tree Matters',
         date: 'December 6, 2026',
         body: `Welcome to ABCS-Healthcare's Dementia: Letter of Memory sanctuary.
 
-A person living with dementia is never defined by what fades—they are defined by a lifetime of courage, relationships, humor, and love. When we gather their stories in writing, we build a bridge between past and present that families can hold onto for generations.
+A person living with dementia is never defined by what fades—they are defined by a lifetime of courage, relationships, humor, and love. When patients, caregivers, families, and healthcare volunteers gather their stories on these branches, we build a bridge between past and present that endures for generations.
 
 Thank you for adding your voice, your gratitude, and your remembrance to our community tree.`
       }
@@ -1490,6 +289,7 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
     let letters = [];
     let savedCustomTemplates = [];
     let activeDesign = { ...BUILTIN_TEMPLATES.forgetmenot };
+    let selectedBranchRole = 'family';
     let isStudioOpen = false;
     let currentArchiveFilter = 'all';
     let activeReaderLetterId = null;
@@ -1518,147 +318,26 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
 
       buildStudioControls();
       renderPresetStrip();
+      selectBranchRole('family');
       updateLetterCountBadge();
       renderMessageTree();
       renderArchive();
       applyDesignToState({ ...BUILTIN_TEMPLATES.forgetmenot });
     }
 
-    function saveLettersToStorage() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(letters));
-      } catch (err) {
-        console.warn('Unable to save letters:', err);
-      }
-    }
-
-    function saveCustomTemplatesToStorage() {
-      try {
-        localStorage.setItem(CUSTOM_TPL_STORAGE_KEY, JSON.stringify(savedCustomTemplates));
-      } catch (err) {
-        console.warn('Unable to save custom templates:', err);
-      }
-    }
-
-    function countWords(text) {
-      const trimmed = (text || '').trim();
-      if (!trimmed) return 0;
-      return trimmed.split(/\s+/).length;
-    }
-
-    function formatDateToday() {
-      return new Date().toLocaleDateString('en-US', {
-        month: 'long',
-        day: 'numeric',
-        year: 'numeric'
+    function selectBranchRole(roleKey) {
+      selectedBranchRole = BRANCH_ZONES[roleKey] ? roleKey : 'family';
+      document.querySelectorAll('.branch-role-btn').forEach(btn => {
+        const isActive = btn.dataset.branch === selectedBranchRole;
+        btn.className = `branch-role-btn px-2.5 py-2 rounded-xl text-left border transition ${
+          isActive
+            ? 'border-2 border-forgetmenot-700 bg-forgetmenot-50/90 shadow-xs'
+            : 'bg-white border-stone-300/90 hover:bg-stone-50'
+        }`;
       });
+      updateLivePreview();
     }
-
-    function escapeHTML(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
-
-    function updateLetterCountBadge() {
-      const badge = document.getElementById('total-letter-badge');
-      if (badge) badge.textContent = letters.length;
-    }
-
-    // Helper: Detect if a hex color is dark for subtle contrast adjustments
-    function isColorDark(hex) {
-      const clean = (hex || '#ffffff').replace('#', '');
-      if (clean.length !== 6) return false;
-      const r = parseInt(clean.substring(0, 2), 16);
-      const g = parseInt(clean.substring(2, 4), 16);
-      const b = parseInt(clean.substring(4, 6), 16);
-      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-      return luminance < 0.45;
-    }
-
-    // =========================================================================
-    // SHARED STATIONERY & HANGING TAG RENDERING ENGINE
-    // =========================================================================
-    function getFrameOverlayHTML(design) {
-      const color = design.accentColor || '#4B72C2';
-      switch (design.frame) {
-        case 'forgetmenot':
-          return `
-            <div class="absolute inset-3 rounded-2xl border pointer-events-none" style="border-color: ${color}50;"></div>
-            <span class="absolute top-2 left-3 text-sm opacity-85 select-none">💠</span>
-            <span class="absolute top-2 right-3 text-sm opacity-85 select-none">💠</span>
-            <span class="absolute bottom-2 left-3 text-xs opacity-75 select-none" style="color: ${color};">✦</span>
-            <span class="absolute bottom-2 right-3 text-xs opacity-75 select-none" style="color: ${color};">✦</span>
-          `;
-        case 'double':
-          return `
-            <div class="absolute inset-2.5 rounded-2xl border pointer-events-none" style="border-color: ${color}55;"></div>
-            <div class="absolute inset-4 rounded-xl border pointer-events-none" style="border-color: ${color}35;"></div>
-          `;
-        case 'botanical':
-          return `
-            <div class="absolute inset-3 rounded-2xl border pointer-events-none" style="border-color: ${color}45;"></div>
-            <span class="absolute top-2 left-3 text-sm opacity-75 select-none" style="color: ${color};">🌿</span>
-            <span class="absolute top-2 right-3 text-sm opacity-75 select-none" style="color: ${color};">🌿</span>
-            <span class="absolute bottom-2 left-3 text-sm opacity-75 select-none" style="color: ${color};">✿</span>
-            <span class="absolute bottom-2 right-3 text-sm opacity-75 select-none" style="color: ${color};">✿</span>
-          `;
-        case 'celestial':
-          return `
-            <div class="absolute inset-3 rounded-2xl border pointer-events-none" style="border-color: ${color}50;"></div>
-            <span class="absolute top-2 left-3.5 text-xs opacity-85 select-none" style="color: ${color};">🕯️</span>
-            <span class="absolute top-2 right-3.5 text-xs opacity-85 select-none" style="color: ${color};">🕯️</span>
-            <span class="absolute bottom-2 left-3.5 text-xs opacity-85 select-none" style="color: ${color};">✦</span>
-            <span class="absolute bottom-2 right-3.5 text-xs opacity-85 select-none" style="color: ${color};">✦</span>
-          `;
-        case 'filigree':
-          return `
-            <div class="absolute inset-3 rounded-2xl border-2 border-double pointer-events-none" style="border-color: ${color}60;"></div>
-            <span class="absolute top-1.5 left-3 text-sm opacity-80 select-none" style="color: ${color};">❦</span>
-            <span class="absolute top-1.5 right-3 text-sm opacity-80 select-none" style="color: ${color};">❦</span>
-          `;
-        case 'stitched':
-          return `
-            <div class="absolute inset-3 rounded-2xl border-2 border-dashed pointer-events-none" style="border-color: ${color}65;"></div>
-          `;
-        default:
-          return '';
-      }
-    }
-
-    function getOrnamentDividerHTML(design) {
-      const frameObj = FRAMES.find(f => f.id === design.frame) || FRAMES[0];
-      const color = design.accentColor || '#4B72C2';
-      return `
-        <div class="flex items-center gap-3" style="color: ${color};">
-          <div class="h-px flex-1 opacity-40" style="background-color: ${color};"></div>
-          <span class="text-xs tracking-widest opacity-85">${frameObj.glyph}</span>
-          <div class="h-px flex-1 opacity-40" style="background-color: ${color};"></div>
-        </div>
-      `;
-    }
-
-    function applyStationeryStyles(element, design) {
-      const dark = isColorDark(design.paperBg);
-      const fonts = FONT_PAIRINGS[design.fontPairing] || FONT_PAIRINGS['cormorant-lora'];
-
-      // Reset texture classes
-      element.classList.remove(
-        'texture-cotton', 'texture-linen', 'texture-botanical',
-        'texture-forgetmenot', 'texture-deckled', 'texture-starry', 'texture-kraft'
-      );
-      if (design.texture) {
-        element.classList.add(design.texture);
-      }
-
-      element.style.backgroundColor = design.paperBg;
-      element.style.color = design.inkColor;
-      element.style.border = `1px solid ${design.accentColor}66`;
-      element.style.boxShadow = dark
-        ? `0 22px 48px -12px rgba(8, 12, 26, 0.55), inset 0 0 0 1px ${design.accentColor}33`
-        : `0 18px 42px -14px rgba(45, 36, 26, 0.18), inset 0 0 0 1px ${design.accentColor}28`;
-    }
-
+<!-- ... existing code ... -->
     // Generates the Hanging Tree Tag HTML showing meaningful Flower & Dementia-Remembrance symbolism
     // (Hides the letter title & message text until clicked to unfold)
     function buildHangingTagInnerHTML(letter, design, cordHeightClass = 'h-8') {
@@ -1666,78 +345,29 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
       const ribbonObj = RIBBONS.find(r => r.id === design.ribbonStyle) || RIBBONS[0];
       const tagShapeClass = design.tagShape || 'tag-shape-classic';
       const tribute = getTreeFlowerTribute(letter, design);
+      const branchZone = BRANCH_ZONES[letter.branch] || BRANCH_ZONES.family;
 
       const cordStyle = ribbonObj.style === 'dashed'
         ? `border-left: 2px dashed ${design.ribbonColor}; width: 0px;`
         : `background-color: ${design.ribbonColor};`;
-
-      const bowDecoration = ribbonObj.hasBow
-        ? `<div class="flex items-center justify-center -mt-2 mb-0.5 select-none" style="color: ${design.ribbonColor};">
-             <span class="inline-block w-2.5 h-2 rounded-full -mr-0.5 rotate-[-18deg] border border-white/50" style="background-color: ${design.ribbonColor};"></span>
-             <span class="w-2.5 h-2.5 rounded-full z-10 border border-white/70 shadow-xs" style="background-color: ${design.ribbonColor};"></span>
-             <span class="inline-block w-2.5 h-2 rounded-full -ml-0.5 rotate-[18deg] border border-white/50" style="background-color: ${design.ribbonColor};"></span>
-           </div>`
-        : `<div class="w-3 h-3 rounded-full -mt-1.5 mb-0.5 shadow-xs border border-white/60 flex items-center justify-center"
-                style="background-color: ${design.ribbonColor};">
-             <div class="w-1 h-1 rounded-full bg-white/80"></div>
-           </div>`;
-
-      return `
-        <!-- Hanging Ribbon / Cord -->
-        <div class="${cordHeightClass} ${ribbonObj.width} mx-auto rounded-t-full opacity-90" style="${cordStyle}"></div>
-        <!-- Decorative Ribbon Bow or Eyelet Knot -->
-        ${bowDecoration}
-        <!-- Poetic Flower & Remembrance Hanging Tag (Full letter unfolds on click) -->
-        <div class="px-3 py-2.5 shadow-md group-hover:scale-110 group-hover:shadow-xl transition-all duration-200 w-[138px] sm:w-[154px] text-center relative overflow-hidden ${tagShapeClass} ${design.texture || ''}"
-             style="background-color: ${design.paperBg}; color: ${design.inkColor}; border: 1.5px solid ${design.accentColor};">
-          <div class="text-lg sm:text-xl leading-none mb-1 drop-shadow-xs">
-            ${tribute.icon}
-          </div>
-          <div class="text-xs sm:text-[14px] font-bold leading-tight"
-               style="font-family: ${fonts.heading};">
-            ${escapeHTML(tribute.flower)}
-          </div>
+<!-- ... existing code ... -->
           <div class="text-[10px] font-medium tracking-wide opacity-80 mt-0.5"
                style="color: ${design.accentColor};">
             ${escapeHTML(tribute.meaning)}
           </div>
-          <div class="text-[9px] uppercase tracking-widest opacity-60 mt-1.5 pt-1 border-t border-current/15">
+          <div class="inline-block text-[9px] font-semibold px-1.5 py-0.5 rounded-full mt-1"
+               style="background-color: ${design.accentColor}20; color: ${design.accentColor};">
+            ${branchZone.icon} ${escapeHTML(branchZone.shortLabel)}
+          </div>
+          <div class="text-[9px] uppercase tracking-widest opacity-60 mt-1 pt-1 border-t border-current/15">
             Tap to unfold
           </div>
         </div>
       `;
     }
-
+<!-- ... existing code ... -->
     // =========================================================================
-    // VIEW SWITCHING (MESSAGE TREE VS LETTER WALL)
-    // =========================================================================
-    function switchView(viewName) {
-      const canopySec = document.getElementById('view-canopy');
-      const archiveSec = document.getElementById('view-archive');
-      const btnCanopy = document.getElementById('btn-view-canopy');
-      const btnArchive = document.getElementById('btn-view-archive');
-
-      if (viewName === 'canopy') {
-        canopySec.classList.remove('hidden');
-        archiveSec.classList.add('hidden');
-        btnCanopy.classList.add('bg-white', 'text-ink-900', 'shadow-sm');
-        btnCanopy.classList.remove('text-ink-700');
-        btnArchive.classList.remove('bg-white', 'text-ink-900', 'shadow-sm');
-        btnArchive.classList.add('text-ink-700');
-        renderMessageTree();
-      } else {
-        archiveSec.classList.remove('hidden');
-        canopySec.classList.add('hidden');
-        btnArchive.classList.add('bg-white', 'text-ink-900', 'shadow-sm');
-        btnArchive.classList.remove('text-ink-700');
-        btnCanopy.classList.remove('bg-white', 'text-ink-900', 'shadow-sm');
-        btnCanopy.classList.add('text-ink-700');
-        renderArchive();
-      }
-    }
-
-    // =========================================================================
-    // VIEW 1 RENDERER: EVERY POSTED LETTER HANGS ON THE MESSAGE TREE
+    // VIEW 1 RENDERER: EVERY POSTED LETTER HANGS ON ITS NAMED COMMUNITY BRANCH
     // =========================================================================
     function renderMessageTree() {
       const layer = document.getElementById('canopy-interactive-layer');
@@ -1747,31 +377,36 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
 
       layer.innerHTML = '';
 
-      // Dynamically expand tree height if there are many letters so none ever clip
-      const extraRows = Math.max(0, Math.ceil((letters.length - TREE_BRANCH_SLOTS.length) / 5));
-      if (extraRows > 0) {
-        stageContainer.style.minHeight = `${750 + extraRows * 150}px`;
-      } else {
-        stageContainer.style.minHeight = '';
-      }
+      // Track slot index per named branch (patient, caregiver, healthcare, family)
+      const branchCounters = { patient: 0, caregiver: 0, healthcare: 0, family: 0 };
+      let maxOverflowRow = 0;
 
-      countLabel.textContent = `${letters.length} ${letters.length === 1 ? 'Letter of Memory' : 'Letters of Memory'} hanging on the boughs • Click any tag to unfold`;
+      countLabel.textContent = `${letters.length} ${letters.length === 1 ? 'Letter of Memory' : 'Letters of Memory'} hanging across Patient, Caregiver, Family & Healthcare branches`;
 
       letters.forEach((letter, index) => {
         const design = letter.design || BUILTIN_TEMPLATES.forgetmenot;
+        const roleKey = BRANCH_ZONES[letter.branch] ? letter.branch : 'family';
+        const zone = BRANCH_ZONES[roleKey];
+        const roleIdx = branchCounters[roleKey]++;
 
-        // Calculate branch coordinate (uses curated branch slots first, then generates additional bough positions cleanly)
+        // Place on the matching named branch first; gracefully cascade below if a branch fills up
         let slot;
-        if (index < TREE_BRANCH_SLOTS.length) {
-          slot = TREE_BRANCH_SLOTS[index];
+        if (roleIdx < zone.slots.length) {
+          slot = zone.slots[roleIdx];
         } else {
-          const overflowIdx = index - TREE_BRANCH_SLOTS.length;
-          const col = overflowIdx % 5;
-          const row = Math.floor(overflowIdx / 5);
-          const xPositions = ['18%', '34%', '50%', '66%', '82%'];
+          const overflowIdx = roleIdx - zone.slots.length;
+          const col = overflowIdx % 4;
+          const row = Math.floor(overflowIdx / 4);
+          maxOverflowRow = Math.max(maxOverflowRow, row + 1);
+          const roleXOffsets = {
+            patient: ['36%', '46%', '56%', '66%'],
+            caregiver: ['14%', '24%', '34%', '44%'],
+            healthcare: ['56%', '66%', '76%', '86%'],
+            family: ['18%', '39%', '61%', '82%']
+          };
           slot = {
-            x: xPositions[col],
-            y: `${61 + row * 18}%`,
+            x: roleXOffsets[roleKey][col],
+            y: `${58 + row * 17}%`,
             sway: index % 2 === 0 ? 'sway-slow' : 'sway-medium',
             cordH: 'h-7'
           };
@@ -1784,47 +419,25 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
         wrapper.style.top = slot.y;
         wrapper.style.animationDelay = `${(index * 0.42) % 3.2}s`;
         const tribute = getTreeFlowerTribute(letter, design);
-        wrapper.setAttribute('aria-label', `Unfold ${tribute.flower} memory tag`);
+        wrapper.setAttribute('aria-label', `Unfold ${tribute.flower} tag on ${zone.label}`);
         wrapper.className = `group absolute flex flex-col items-center cursor-pointer focus:outline-none z-10 hover:z-30 ${slot.sway}`;
 
         wrapper.innerHTML = buildHangingTagInnerHTML(letter, design, slot.cordH);
         layer.appendChild(wrapper);
       });
+
+      if (maxOverflowRow > 0) {
+        stageContainer.style.minHeight = `${750 + maxOverflowRow * 145}px`;
+      } else {
+        stageContainer.style.minHeight = '';
+      }
     }
-
-    // =========================================================================
-    // VIEW 2 RENDERER: SEARCHABLE & FILTERABLE MASONRY ARCHIVE WALL
-    // =========================================================================
-    function setArchiveFilter(filter) {
-      currentArchiveFilter = filter;
-      document.querySelectorAll('.filter-pill').forEach(btn => {
-        if (btn.dataset.filter === filter) {
-          btn.className = 'filter-pill px-3 py-1.5 rounded-full text-xs font-medium bg-ink-900 text-white transition';
-        } else {
-          btn.className = 'filter-pill px-3 py-1.5 rounded-full text-xs font-medium bg-white text-ink-700 border border-stone-300/80 hover:bg-stone-100 transition';
-        }
-      });
-      renderArchive();
-    }
-
-    function resetArchiveFilters() {
-      document.getElementById('archive-search').value = '';
-      setArchiveFilter('all');
-    }
-
-    function renderArchive() {
-      const grid = document.getElementById('archive-grid');
-      const emptyState = document.getElementById('archive-empty');
-      const query = (document.getElementById('archive-search')?.value || '').trim().toLowerCase();
-
-      if (!grid) return;
-
+<!-- ... existing code ... -->
       const filtered = letters.filter(letter => {
-        const isCustom = Boolean(letter.design?.isCustom);
+        const branchRole = letter.branch || 'family';
         const matchesFilter =
           currentArchiveFilter === 'all' ||
-          (currentArchiveFilter === 'custom' && isCustom) ||
-          (currentArchiveFilter === 'presets' && !isCustom);
+          branchRole === currentArchiveFilter;
 
         const matchesQuery = !query ||
           letter.title.toLowerCase().includes(query) ||
@@ -1834,17 +447,10 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
 
         return matchesFilter && matchesQuery;
       });
-
-      grid.innerHTML = '';
-
-      if (filtered.length === 0) {
-        emptyState.classList.remove('hidden');
-        return;
-      }
-      emptyState.classList.add('hidden');
-
+<!-- ... existing code ... -->
       filtered.forEach(letter => {
         const design = letter.design || BUILTIN_TEMPLATES.garden;
+        const branchZone = BRANCH_ZONES[letter.branch] || BRANCH_ZONES.family;
         const fonts = FONT_PAIRINGS[design.fontPairing] || FONT_PAIRINGS['cormorant-lora'];
         const wordCount = countWords(letter.body);
         const readTimeMins = Math.max(1, Math.round(wordCount / 200));
@@ -1857,357 +463,25 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
         card.innerHTML = `
           ${getFrameOverlayHTML(design)}
           <div class="relative z-10">
-            <div class="flex items-center justify-between gap-2 text-xs mb-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs mb-2.5">
               <span class="px-2.5 py-0.5 rounded-full font-semibold"
                     style="background-color: ${design.accentColor}22; color: ${design.accentColor};">
-                ${design.charm || '🌿'} ${escapeHTML(design.name || 'Stationery')}
+                ${branchZone.icon} ${escapeHTML(branchZone.shortLabel)}
               </span>
               <span class="opacity-75">${wordCount.toLocaleString()} words • ${readTimeMins} min</span>
             </div>
-
-            <h3 class="text-2xl font-semibold leading-snug mb-1.5" style="font-family: ${fonts.heading};">
-              ${escapeHTML(letter.title)}
-            </h3>
-
-            ${letter.recipient ? `<p class="italic text-xs opacity-75 mb-3">To: ${escapeHTML(letter.recipient)}</p>` : ''}
-
-            <p class="text-sm leading-relaxed opacity-90 line-clamp-6 whitespace-pre-line">
-              ${escapeHTML(letter.body)}
-            </p>
-
-            <div class="mt-5 pt-3.5 border-t border-current/15 flex items-center justify-between text-xs">
-              <div>
-                <span class="opacity-70">From </span>
-                <span class="font-semibold">${escapeHTML(letter.author)}</span>
-              </div>
-              <span class="font-medium underline underline-offset-4 opacity-90">
-                Unfold letter →
-              </span>
-            </div>
-          </div>
-        `;
-
-        grid.appendChild(card);
-      });
-    }
-
-    // =========================================================================
-    // CUSTOM TEMPLATE DESIGNER STUDIO & COMPOSER LOGIC
-    // =========================================================================
-    function buildStudioControls() {
-      // 1. Complementary Color Harmony Swatches (10 Palettes)
-      const harmonyContainer = document.getElementById('harmony-swatches');
-      harmonyContainer.innerHTML = COLOR_HARMONIES.map(h => `
-        <button type="button" onclick="applyColorHarmony('${h.id}')" title="${h.name}"
-          class="group flex flex-col items-center p-1.5 rounded-xl border border-stone-200 hover:border-ink-900 bg-stone-50/70 transition">
-          <div class="flex -space-x-1">
-            <span class="w-3.5 h-3.5 rounded-full border border-black/15" style="background-color: ${h.paperBg};"></span>
-            <span class="w-3.5 h-3.5 rounded-full border border-black/15" style="background-color: ${h.accentColor};"></span>
-            <span class="w-3.5 h-3.5 rounded-full border border-black/15" style="background-color: ${h.ribbonColor};"></span>
-          </div>
-          <span class="text-[9px] text-ink-700 truncate w-full text-center mt-1">${h.name.split('&')[0].trim()}</span>
-        </button>
-      `).join('');
-
-      // 2. Tag Shape Options
-      const shapeContainer = document.getElementById('tag-shape-options');
-      shapeContainer.innerHTML = TAG_SHAPES.map(s => `
-        <button type="button" data-shape="${s.id}" onclick="updateCustomProp('tagShape', '${s.id}')"
-          class="studio-shape-btn px-2 py-1.5 rounded-xl text-[11px] font-medium border border-stone-200 bg-stone-50 text-ink-700 hover:bg-stone-100 transition truncate">
-          ${s.label}
-        </button>
-      `).join('');
-
-      // 3. Paper Surface Textures
-      const texContainer = document.getElementById('texture-options');
-      texContainer.innerHTML = TEXTURES.map(t => `
-        <button type="button" data-tex="${t.id}" onclick="updateCustomProp('texture', '${t.id}')"
-          class="studio-tex-btn px-2 py-1.5 rounded-xl text-[11px] font-medium border border-stone-200 bg-stone-50 text-ink-700 hover:bg-stone-100 transition truncate">
-          ${t.label}
-        </button>
-      `).join('');
-
-      // 4. Frame & Border Styles
-      const frameContainer = document.getElementById('frame-options');
-      frameContainer.innerHTML = FRAMES.map(f => `
-        <button type="button" data-frame="${f.id}" onclick="updateCustomProp('frame', '${f.id}')"
-          class="studio-frame-btn px-2 py-1.5 rounded-xl text-[11px] font-medium border border-stone-200 bg-stone-50 text-ink-700 hover:bg-stone-100 transition truncate">
-          ${f.label}
-        </button>
-      `).join('');
-
-      // 5. Hanging Ribbon Styles
-      const ribbonContainer = document.getElementById('ribbon-options');
-      ribbonContainer.innerHTML = RIBBONS.map(r => `
-        <button type="button" data-ribbon="${r.id}" onclick="updateCustomProp('ribbonStyle', '${r.id}')"
-          class="studio-ribbon-btn px-2 py-1.5 rounded-xl text-[11px] font-medium border border-stone-200 bg-stone-50 text-ink-700 hover:bg-stone-100 transition truncate">
-          ${r.label}
-        </button>
-      `).join('');
-
-      // 6. Memory Charms & Wax Seals (16 Options)
-      const charmContainer = document.getElementById('charm-options');
-      charmContainer.innerHTML = CHARMS.map(c => `
-        <button type="button" data-charm="${c}" onclick="updateCustomProp('charm', '${c}')"
-          class="studio-charm-btn w-7 h-7 rounded-lg border border-stone-200 bg-stone-50 hover:bg-amber-50 flex items-center justify-center text-sm transition">
-          ${c}
-        </button>
-      `).join('');
-    }
-
-    function renderPresetStrip() {
-      const strip = document.getElementById('presets-strip');
-      if (!strip) return;
-
-      const allTemplates = [
-        ...Object.values(BUILTIN_TEMPLATES),
-        ...savedCustomTemplates
-      ];
-
-      strip.innerHTML = allTemplates.map(tpl => {
-        const isSelected = activeDesign.id === tpl.id;
-        return `
-          <button type="button" onclick="selectPresetById('${tpl.id}')"
-            class="text-left p-2.5 rounded-xl transition flex items-center gap-2 border ${
-              isSelected
-                ? 'border-2 border-sage-700 bg-white shadow-xs'
-                : 'border-stone-300/90 bg-white/75 hover:bg-white'
-            }">
-            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-sm shrink-0 border"
-                  style="background-color: ${tpl.paperBg}; border-color: ${tpl.accentColor};">
-              ${tpl.charm}
-            </span>
-            <div class="min-w-0 flex-1">
-              <div class="text-xs font-semibold text-ink-900 truncate">${escapeHTML(tpl.name)}</div>
-              <div class="text-[10px] text-ink-500 truncate">${tpl.isCustom ? 'Saved Custom' : 'Preset'}</div>
-            </div>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function selectPresetById(id) {
-      const found = BUILTIN_TEMPLATES[id] || savedCustomTemplates.find(t => t.id === id);
-      if (found) {
-        applyDesignToState({ ...found });
-      }
-    }
-
-    function applyDesignToState(designObj) {
-      activeDesign = { ...designObj };
-
-      // Sync color pickers
-      document.getElementById('picker-paper').value = activeDesign.paperBg;
-      document.getElementById('picker-ink').value = activeDesign.inkColor;
-      document.getElementById('picker-accent').value = activeDesign.accentColor;
-      document.getElementById('picker-ribbon').value = activeDesign.ribbonColor;
-
-      // Sync font & ruled lines controls
-      document.getElementById('select-font-pairing').value = activeDesign.fontPairing || 'cormorant-lora';
-      document.getElementById('check-ruled-lines').checked = activeDesign.ruledLines !== false;
-
-      // Highlight active studio buttons
-      document.querySelectorAll('.studio-shape-btn').forEach(btn => {
-        const active = btn.dataset.shape === (activeDesign.tagShape || 'tag-shape-classic');
-        btn.className = `studio-shape-btn px-2 py-1.5 rounded-xl text-[11px] font-medium border transition truncate ${
-          active ? 'border-forgetmenot-700 bg-forgetmenot-100 text-forgetmenot-900 font-semibold' : 'border-stone-200 bg-stone-50 text-ink-700 hover:bg-stone-100'
-        }`;
-      });
-
-      document.querySelectorAll('.studio-tex-btn').forEach(btn => {
-        const active = btn.dataset.tex === activeDesign.texture;
-        btn.className = `studio-tex-btn px-2 py-1.5 rounded-xl text-[11px] font-medium border transition truncate ${
-          active ? 'border-forgetmenot-700 bg-forgetmenot-100 text-forgetmenot-900 font-semibold' : 'border-stone-200 bg-stone-50 text-ink-700 hover:bg-stone-100'
-        }`;
-      });
-
-      document.querySelectorAll('.studio-frame-btn').forEach(btn => {
-        const active = btn.dataset.frame === activeDesign.frame;
-        btn.className = `studio-frame-btn px-2 py-1.5 rounded-xl text-[11px] font-medium border transition truncate ${
-          active ? 'border-forgetmenot-700 bg-forgetmenot-100 text-forgetmenot-900 font-semibold' : 'border-stone-200 bg-stone-50 text-ink-700 hover:bg-stone-100'
-        }`;
-      });
-
-      document.querySelectorAll('.studio-ribbon-btn').forEach(btn => {
-        const active = btn.dataset.ribbon === activeDesign.ribbonStyle;
-        btn.className = `studio-ribbon-btn px-2 py-1.5 rounded-xl text-[11px] font-medium border transition truncate ${
-          active ? 'border-forgetmenot-700 bg-forgetmenot-100 text-forgetmenot-900 font-semibold' : 'border-stone-200 bg-stone-50 text-ink-700 hover:bg-stone-100'
-        }`;
-      });
-
-      document.querySelectorAll('.studio-charm-btn').forEach(btn => {
-        const active = btn.dataset.charm === activeDesign.charm;
-        btn.className = `studio-charm-btn w-7 h-7 rounded-lg border flex items-center justify-center text-sm transition ${
-          active ? 'border-2 border-forgetmenot-700 bg-forgetmenot-100 scale-105' : 'border-stone-200 bg-stone-50 hover:bg-amber-50'
-        }`;
-      });
-
-      renderPresetStrip();
-      updateLivePreview();
-    }
-
-    function applyColorHarmony(harmonyId) {
-      const harmony = COLOR_HARMONIES.find(h => h.id === harmonyId);
-      if (!harmony) return;
-
-      document.getElementById('active-harmony-name').textContent = harmony.name;
-      applyDesignToState({
-        ...activeDesign,
-        id: 'custom-unsaved',
-        name: harmony.name,
-        isCustom: true,
-        paperBg: harmony.paperBg,
-        inkColor: harmony.inkColor,
-        accentColor: harmony.accentColor,
-        ribbonColor: harmony.ribbonColor
-      });
-    }
-
-    function updateCustomColor(prop, hexValue) {
-      document.getElementById('active-harmony-name').textContent = 'Bespoke Palette';
-      applyDesignToState({
-        ...activeDesign,
-        id: 'custom-unsaved',
-        name: activeDesign.isCustom ? activeDesign.name : 'Custom Design',
-        isCustom: true,
-        [prop]: hexValue
-      });
-    }
-
-    function updateCustomProp(prop, value) {
-      applyDesignToState({
-        ...activeDesign,
-        id: 'custom-unsaved',
-        name: activeDesign.isCustom ? activeDesign.name : 'Custom Design',
-        isCustom: true,
-        [prop]: value
-      });
-    }
-
-    function saveCurrentCustomTemplate() {
-      const harmonyLabel = document.getElementById('active-harmony-name').textContent;
-      const newTpl = {
-        ...activeDesign,
-        id: 'saved-tpl-' + Date.now(),
-        name: `${activeDesign.charm} ${harmonyLabel}`,
-        isCustom: true
-      };
-      savedCustomTemplates.unshift(newTpl);
-      saveCustomTemplatesToStorage();
-      applyDesignToState(newTpl);
-      showToast(`Saved "${newTpl.name}" to your stationery templates!`);
-    }
-
-    function toggleTemplateStudio(forceOpen) {
-      const studio = document.getElementById('custom-template-studio');
-      const label = document.getElementById('toggle-studio-label');
-      isStudioOpen = typeof forceOpen === 'boolean' ? forceOpen : !isStudioOpen;
-
-      if (isStudioOpen) {
-        studio.classList.remove('hidden');
-        label.textContent = 'Hide Decoration Studio';
-      } else {
-        studio.classList.add('hidden');
-        label.textContent = 'Customize Decoration & Colors';
-      }
-    }
-
-    function openComposer(openStudioDirectly = false) {
-      document.getElementById('preview-date').textContent = formatDateToday();
-      toggleTemplateStudio(Boolean(openStudioDirectly));
-      updateLivePreview();
-      const modal = document.getElementById('composer-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeComposer() {
-      const modal = document.getElementById('composer-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function openAboutModal() {
-      const modal = document.getElementById('about-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeAboutModal() {
-      const modal = document.getElementById('about-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function updateLivePreview() {
-      const author = document.getElementById('input-author').value.trim();
-      const recipient = document.getElementById('input-recipient').value.trim();
-      const title = document.getElementById('input-title').value.trim();
-      const body = document.getElementById('input-body').value;
-
-      // Live Word & Character Count (Unlimited)
-      const words = countWords(body);
-      const chars = body.length;
-      document.getElementById('word-counter').textContent =
-        `No word limit • ${words.toLocaleString()} ${words === 1 ? 'word' : 'words'} • ${chars.toLocaleString()} chars`;
-
+<!-- ... existing code ... -->
       // 1. Update Live Hanging Tree Tag Preview
       const tagPreviewContainer = document.getElementById('live-tree-tag-preview');
       tagPreviewContainer.innerHTML = buildHangingTagInnerHTML(
-        { title: title || 'Your Letter Title', author: author || 'Your Pen Name', body },
+        { branch: selectedBranchRole, title: title || 'Your Letter Title', author: author || 'Your Pen Name', body },
         activeDesign,
         'h-7'
       );
-
-      // 2. Update Full Unfolded Stationery Sheet Preview
-      const sheet = document.getElementById('live-preview-sheet');
-      const fonts = FONT_PAIRINGS[activeDesign.fontPairing] || FONT_PAIRINGS['cormorant-lora'];
-      applyStationeryStyles(sheet, activeDesign);
-
-      document.getElementById('preview-template-label').textContent = `${activeDesign.charm} ${activeDesign.name}`;
-      document.getElementById('preview-frame-overlay').innerHTML = getFrameOverlayHTML(activeDesign);
-      document.getElementById('preview-ornament').innerHTML = getOrnamentDividerHTML(activeDesign);
-
-      const titleEl = document.getElementById('preview-title');
-      titleEl.style.fontFamily = fonts.heading;
-      titleEl.textContent = title || 'Your Letter Title Will Appear Here';
-
-      document.getElementById('preview-recipient').textContent = recipient ? `Dear ${recipient},` : 'Dear Reader,';
-
-      const previewBodyEl = document.getElementById('preview-body');
-      previewBodyEl.style.fontFamily = fonts.body;
-      previewBodyEl.style.backgroundImage = activeDesign.ruledLines
-        ? `repeating-linear-gradient(to bottom, transparent, transparent 31px, ${activeDesign.inkColor}18 32px)`
-        : 'none';
-      previewBodyEl.textContent = body.trim()
-        ? body
-        : 'Start typing on the left to watch your words settle onto your custom stationery. Whether you write a brief blessing or a sweeping multi-page reflection, the paper expands effortlessly to hold every word...';
-
-      const authorEl = document.getElementById('preview-author');
-      authorEl.style.fontFamily = fonts.heading;
-      authorEl.textContent = author || 'Your Pen Name';
-
-      const seal = document.getElementById('preview-seal');
-      seal.style.backgroundColor = `${activeDesign.accentColor}26`;
-      seal.style.border = `1.5px solid ${activeDesign.accentColor}`;
-      seal.textContent = activeDesign.charm;
-    }
-
-    function handleLetterSubmit(event) {
-      event.preventDefault();
-
-      const author = document.getElementById('input-author').value.trim();
-      const recipient = document.getElementById('input-recipient').value.trim();
-      const title = document.getElementById('input-title').value.trim();
-      const body = document.getElementById('input-body').value.trim();
-
-      if (!author || !title || !body) {
-        showToast('Please fill in your pen name, title, and letter message.');
-        return;
-      }
-
+<!-- ... existing code ... -->
       const newLetter = {
         id: 'letter-' + Date.now(),
+        branch: selectedBranchRole,
         templateName: activeDesign.name,
         design: { ...activeDesign },
         author,
@@ -2218,6 +492,7 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
         isUserCreated: true
       };
 
+      const chosenZone = BRANCH_ZONES[selectedBranchRole] || BRANCH_ZONES.family;
       letters.unshift(newLetter);
       saveLettersToStorage();
       updateLetterCountBadge();
@@ -2225,10 +500,11 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
       renderArchive();
 
       document.getElementById('letter-form').reset();
+      selectBranchRole('family');
       closeComposer();
       switchView('canopy');
 
-      showToast(`Hung "${title}" (${countWords(body)} words) on the Message Tree!`);
+      showToast(`Hung your memory on the ${chosenZone.label}!`);
     }
 
     // =========================================================================
@@ -2240,6 +516,7 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
 
       activeReaderLetterId = letterId;
       const design = letter.design || BUILTIN_TEMPLATES.garden;
+      const branchZone = BRANCH_ZONES[letter.branch] || BRANCH_ZONES.family;
       const fonts = FONT_PAIRINGS[design.fontPairing] || FONT_PAIRINGS['cormorant-lora'];
       const words = countWords(letter.body);
 
@@ -2248,105 +525,13 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
 
       document.getElementById('reader-frame-overlay').innerHTML = getFrameOverlayHTML(design);
 
+      const branchBadge = document.getElementById('reader-branch-badge');
+      branchBadge.style.backgroundColor = `${design.ribbonColor}24`;
+      branchBadge.style.color = design.ribbonColor;
+      branchBadge.textContent = `${branchZone.icon} ${branchZone.label}`;
+
       const badge = document.getElementById('reader-badge');
       badge.style.backgroundColor = `${design.accentColor}24`;
       badge.style.color = design.accentColor;
       badge.textContent = `${design.charm || '🌿'} ${design.name || 'Stationery'}`;
-
-      document.getElementById('reader-date').textContent = letter.date;
-      document.getElementById('reader-wordcount').textContent = `${words.toLocaleString()} ${words === 1 ? 'word' : 'words'}`;
-
-      const titleEl = document.getElementById('reader-title');
-      titleEl.style.fontFamily = fonts.heading;
-      titleEl.textContent = letter.title;
-
-      document.getElementById('reader-ornament').innerHTML = getOrnamentDividerHTML(design);
-
-      const recipientEl = document.getElementById('reader-recipient');
-      recipientEl.textContent = letter.recipient ? `Dear ${letter.recipient},` : 'Dear Friend,';
-
-      const bodyEl = document.getElementById('reader-body');
-      bodyEl.style.fontFamily = fonts.body;
-      bodyEl.style.backgroundImage = design.ruledLines
-        ? `repeating-linear-gradient(to bottom, transparent, transparent 31px, ${design.inkColor}18 32px)`
-        : 'none';
-      bodyEl.textContent = letter.body;
-
-      const authorEl = document.getElementById('reader-author');
-      authorEl.style.fontFamily = fonts.heading;
-      authorEl.textContent = letter.author;
-
-      const seal = document.getElementById('reader-seal');
-      seal.style.backgroundColor = `${design.accentColor}26`;
-      seal.style.border = `1.5px solid ${design.accentColor}`;
-      seal.textContent = design.charm || '🌿';
-
-      const delBtn = document.getElementById('reader-delete-btn');
-      if (letter.isUserCreated) {
-        delBtn.classList.remove('hidden');
-      } else {
-        delBtn.classList.add('hidden');
-      }
-
-      const modal = document.getElementById('reader-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeReader() {
-      const modal = document.getElementById('reader-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      activeReaderLetterId = null;
-    }
-
-    function deleteCurrentLetter() {
-      if (!activeReaderLetterId) return;
-      letters = letters.filter(l => l.id !== activeReaderLetterId);
-      saveLettersToStorage();
-      updateLetterCountBadge();
-      renderMessageTree();
-      renderArchive();
-      closeReader();
-      showToast('Your letter has been removed from the Message Tree.');
-    }
-
-    // =========================================================================
-    // TOAST NOTIFICATIONS & KEYBOARD ESCAPE SUPPORT
-    // =========================================================================
-    function showToast(message) {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      toast.className = 'pointer-events-auto px-4 py-3 rounded-2xl bg-ink-900 text-parchment-50 text-xs sm:text-sm font-medium shadow-xl border border-stone-700 flex items-center gap-2.5 transition-all duration-300';
-      toast.innerHTML = `<span class="text-amber-300">✦</span><span>${escapeHTML(message)}</span>`;
-      container.appendChild(toast);
-
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateY(8px)';
-        setTimeout(() => toast.remove(), 300);
-      }, 3600);
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeReader();
-        closeComposer();
-        closeAboutModal();
-      }
-    });
-
-    document.getElementById('composer-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'composer-modal') closeComposer();
-    });
-    document.getElementById('reader-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'reader-modal') closeReader();
-    });
-    document.getElementById('about-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'about-modal') closeAboutModal();
-    });
-
-    window.addEventListener('DOMContentLoaded', initApp);
-  </script>
-</body>
-</html>
+<!-- ... existing code ... -->
