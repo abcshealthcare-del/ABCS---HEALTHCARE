@@ -59,7 +59,6 @@
   </script>
 
   <style>
-    /* Gentle organic breeze animations for hanging flower memory tags */
     @keyframes swaySlow {
       0%, 100% { transform: translate(-50%, 0) rotate(-1.6deg); }
       50% { transform: translate(-50%, 0) rotate(1.8deg); }
@@ -91,7 +90,6 @@
       animation-play-state: paused;
     }
 
-    /* Stationery Paper Textures & Subtle Ruled Lines */
     .paper-linen {
       background-image:
         repeating-linear-gradient(0deg, rgba(60, 50, 40, 0.025) 0px, rgba(60, 50, 40, 0.025) 1px, transparent 1px, transparent 4px),
@@ -128,47 +126,22 @@
       line-height: 32px !important;
     }
 
-    /* Hanging Tag Silhouettes */
-    .tag-shape-classic {
-      border-radius: 14px;
-    }
-    .tag-shape-arch {
-      border-radius: 44px 44px 12px 12px;
-    }
-    .tag-shape-bookmark {
-      border-radius: 12px 12px 24px 24px;
-    }
-    .tag-shape-leaf {
-      border-radius: 28px 6px 28px 6px;
-    }
-    .tag-shape-pill {
-      border-radius: 9999px;
-      padding-left: 16px;
-      padding-right: 16px;
-    }
+    .tag-shape-classic { border-radius: 14px; }
+    .tag-shape-arch { border-radius: 44px 44px 12px 12px; }
+    .tag-shape-bookmark { border-radius: 12px 12px 24px 24px; }
+    .tag-shape-leaf { border-radius: 28px 6px 28px 6px; }
+    .tag-shape-pill { border-radius: 9999px; padding-left: 16px; padding-right: 16px; }
 
-    /* Smooth custom scrollbar for long letters */
-    .letter-scroll::-webkit-scrollbar {
-      width: 6px;
-    }
-    .letter-scroll::-webkit-scrollbar-track {
-      background: rgba(0, 0, 0, 0.04);
-      border-radius: 9999px;
-    }
-    .letter-scroll::-webkit-scrollbar-thumb {
-      background: rgba(80, 70, 60, 0.25);
-      border-radius: 9999px;
-    }
+    .letter-scroll::-webkit-scrollbar { width: 6px; }
+    .letter-scroll::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.04); border-radius: 9999px; }
+    .letter-scroll::-webkit-scrollbar-thumb { background: rgba(80, 70, 60, 0.25); border-radius: 9999px; }
   </style>
 </head>
 <body class="bg-parchment-100 text-ink-900 font-sans antialiased selection:bg-forgetmenot-200 selection:text-ink-900 min-h-screen flex flex-col">
 
-  <!-- ===================================================================== -->
-  <!-- TOP NAVIGATION HEADER WITH ABCS-HEALTHCARE LOGO                       -->
-  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION HEADER -->
   <header class="sticky top-0 z-30 bg-parchment-50/95 backdrop-blur-md border-b border-parchment-300/80 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand Identity + ABCS-Healthcare Circular Logo -->
       <div class="flex items-center gap-3">
         <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-parchment-300 shadow-sm bg-white shrink-0 flex items-center justify-center">
           <img
@@ -177,7 +150,6 @@
             class="w-full h-full object-cover"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
-          <!-- Illustrated Backup Emblem if abcs-logo.jpg is not in same directory -->
           <div style="display:none;" class="w-full h-full items-center justify-center bg-stone-50 p-1">
             <svg viewBox="0 0 100 100" class="w-full h-full" aria-hidden="true">
               <circle cx="50" cy="50" r="47" fill="#F5F5F5" stroke="#1E293B" stroke-width="2.5" />
@@ -204,7 +176,6 @@
         </div>
       </div>
 
-      <!-- Navigation, Shared Sync Pill & Primary Call-To-Action -->
       <div class="flex items-center gap-2 sm:gap-3">
         <nav class="hidden md:flex items-center bg-parchment-200/70 p-1 rounded-full border border-parchment-300/70">
           <button id="nav-canopy-btn" type="button" onclick="switchView('canopy')"
@@ -217,13 +188,13 @@
           </button>
         </nav>
 
-        <!-- Shared Cloud Sync Status & Configuration Button -->
-        <button id="cloud-sync-btn" type="button" 
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-white hover:bg-parchment-200/80 text-ink-900 border border-parchment-300 shadow-2xs transition cursor-pointer"
-          title="Configure Shared Real-Time Memory Sync">
+        <!-- Clean Read-Only Shared Tree Status Badge -->
+        <div id="cloud-sync-btn"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-white text-ink-900 border border-parchment-300 shadow-2xs select-none"
+          title="Live Shared Community Tree">
           <span id="cloud-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-          <span id="cloud-status-text">Local Preview Mode — Connect Cloud</span>
-        </button>
+          <span id="cloud-status-text">Connecting Tree...</span>
+        </div>
 
         <button type="button" onclick="openAboutModal()"
           class="p-2.5 rounded-full text-ink-700 hover:text-ink-900 hover:bg-parchment-200/80 transition cursor-pointer"
@@ -244,7 +215,6 @@
       </div>
     </div>
 
-    <!-- Mobile Secondary View Switcher -->
     <div class="md:hidden px-4 pb-2.5 flex items-center gap-2">
       <button id="mobile-canopy-btn" type="button" onclick="switchView('canopy')"
         class="flex-1 py-1.5 rounded-full text-xs font-semibold bg-forgetmenot-700 text-white shadow-xs cursor-pointer">
@@ -257,16 +227,11 @@
     </div>
   </header>
 
-  <!-- ===================================================================== -->
-  <!-- MAIN CONTENT AREA                                                     -->
-  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT AREA -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
-    <!-- =================================================================== -->
-    <!-- VIEW 1: INTERACTIVE TREE OF CHERISHED MEMORIES (200+ LETTER READY)  -->
-    <!-- =================================================================== -->
+    <!-- VIEW 1: INTERACTIVE TREE OF CHERISHED MEMORIES -->
     <section id="view-canopy" class="space-y-5">
-      <!-- Intro Banner + Branch Belonging Legend & Interactive Filter -->
       <div class="bg-parchment-50/90 border border-parchment-300/80 rounded-2xl p-4 sm:p-5 shadow-xs space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="max-w-2xl">
@@ -274,16 +239,15 @@
               Every Blossom Carries a Story That Never Fades
             </h2>
             <p class="text-sm text-ink-700 mt-1 leading-relaxed">
-              Each branch on our community tree belongs to a group walking the dementia journey. Select any branch below to filter, or click any hanging flower tag to unfold the private letter tucked inside.
+              Each branch on our community tree belongs to a group walking the dementia journey. Everyone shares this live tree together—click any hanging flower tag to read the letter inside.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs text-ink-700 bg-parchment-200/70 px-3.5 py-2.5 rounded-xl border border-parchment-300/70 shrink-0">
             <span class="inline-block w-2.5 h-2.5 rounded-full bg-forgetmenot-600 animate-pulse"></span>
-            <span id="canopy-count-label" class="font-medium">Loading memories...</span>
+            <span id="canopy-count-label" class="font-medium">Loading shared memories...</span>
           </div>
         </div>
 
-        <!-- Clear Branch Belonging Guide & Filter Strip (Supports 200+ Letters Cleanly) -->
         <div class="pt-3 border-t border-parchment-300/70">
           <div class="text-[11px] font-bold uppercase tracking-wider text-ink-500 mb-2">
             Tree Branch Guide &amp; Filter — See Which Branch Belongs to Whom:
@@ -341,10 +305,8 @@
       <div id="tree-stage-container"
         class="relative w-full rounded-3xl overflow-hidden border border-parchment-300/90 shadow-lg bg-gradient-to-b from-[#E8F1F8] via-[#F5F7F1] to-[#E9E4D5] min-h-[760px] sm:min-h-[840px] flex flex-col justify-between transition-all duration-300">
 
-        <!-- Soft Morning Sunbeam Halo -->
         <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-[540px] rounded-full bg-amber-100/45 blur-3xl"></div>
 
-        <!-- Custom Illustrated Organic Tree SVG -->
         <svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMax slice"
           class="pointer-events-none absolute inset-0 w-full h-full" aria-hidden="true">
           <defs>
@@ -363,7 +325,6 @@
             </radialGradient>
           </defs>
 
-          <!-- Soft Ground Hill & Meadow -->
           <ellipse cx="600" cy="735" rx="680" ry="78" fill="#D5DEC8" opacity="0.85" />
           <g fill="url(#canopyBack)">
             <circle cx="485" cy="185" r="165" />
@@ -387,7 +348,6 @@
             <circle cx="600" cy="265" r="185" />
           </g>
 
-          <!-- Delicate Forget-Me-Not Blossoms Scattered on Boughs -->
           <g opacity="0.88">
             <circle cx="290" cy="230" r="5" fill="#6BA4D4" /><circle cx="290" cy="230" r="2" fill="#FDE68A" />
             <circle cx="430" cy="165" r="6" fill="#5B95C7" /><circle cx="430" cy="165" r="2.2" fill="#FDE68A" />
@@ -398,7 +358,6 @@
             <circle cx="965" cy="340" r="5" fill="#82B5DF" /><circle cx="965" cy="340" r="2" fill="#FDE68A" />
           </g>
 
-          <!-- Delicate Meadow Grass Tufts at Roots -->
           <g fill="#5B7857" opacity="0.75">
             <path d="M140 700 Q145 670 138 655 Q150 672 154 700 Z" />
             <path d="M1020 695 Q1025 665 1016 650 Q1030 668 1034 695 Z" />
@@ -407,7 +366,6 @@
           </g>
         </svg>
 
-        <!-- Color-Coded Branch Belonging Plaques on the Tree -->
         <div id="branch-plaques-overlay" class="pointer-events-none absolute inset-0 z-10 select-none">
           <div class="absolute top-[7%] left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-2xl bg-sky-950/85 backdrop-blur-xs text-white border border-sky-300/60 shadow-md text-center whitespace-nowrap">
             <div class="text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5">
@@ -450,12 +408,8 @@
           </div>
         </div>
 
-        <!-- Interactive Hanging Letters Overlay Layer -->
-        <div id="canopy-interactive-layer" class="relative z-10 flex-1 w-full min-h-[720px] sm:min-h-[800px]">
-          <!-- Hanging flower tags injected dynamically by renderMessageTree() -->
-        </div>
+        <div id="canopy-interactive-layer" class="relative z-10 flex-1 w-full min-h-[720px] sm:min-h-[800px]"></div>
 
-        <!-- Bottom Subtle Action Footer -->
         <div class="relative z-20 px-4 py-3 bg-parchment-50/90 backdrop-blur-xs border-t border-parchment-300/70 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-700">
           <span>Tap any hanging flower tag to unfold the private letter inside</span>
           <div class="flex items-center gap-3">
@@ -467,9 +421,7 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- VIEW 2: FULL MEMORY WALL ARCHIVE                                    -->
-    <!-- =================================================================== -->
+    <!-- VIEW 2: FULL MEMORY WALL ARCHIVE -->
     <section id="view-archive" class="hidden space-y-6">
       <div class="bg-parchment-50 border border-parchment-300/80 rounded-2xl p-5 shadow-xs space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -493,7 +445,6 @@
           </div>
         </div>
 
-        <!-- Branch Role Filter Pills -->
         <div id="archive-filters" class="flex flex-wrap items-center gap-1.5">
           <button type="button" data-filter="all" onclick="setArchiveFilter('all')"
             class="filter-pill px-3 py-1.5 rounded-full text-xs font-medium bg-ink-900 text-white transition cursor-pointer">
@@ -518,19 +469,14 @@
         </div>
       </div>
 
-      <div id="archive-grid" class="columns-1 md:columns-2 lg:columns-3 gap-5 space-y-5">
-        <!-- Populated by renderArchive() -->
-      </div>
+      <div id="archive-grid" class="columns-1 md:columns-2 lg:columns-3 gap-5 space-y-5"></div>
     </section>
   </main>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 1: COMPOSE & CUSTOMIZE KEEPSAKE STUDIO                          -->
-  <!-- ===================================================================== -->
+  <!-- MODAL 1: COMPOSE & CUSTOMIZE KEEPSAKE STUDIO -->
   <div id="composer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-ink-900/60 backdrop-blur-xs overflow-y-auto">
     <div class="relative w-full max-w-6xl bg-parchment-50 rounded-3xl shadow-2xl border border-parchment-300 overflow-hidden my-auto max-h-[94vh] flex flex-col">
 
-      <!-- Header -->
       <div class="px-5 sm:px-7 py-4 bg-white border-b border-parchment-300/80 flex items-center justify-between gap-3">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-widest text-forgetmenot-700">
@@ -549,13 +495,8 @@
         </button>
       </div>
 
-      <!-- Body -->
       <div class="flex-1 overflow-y-auto grid grid-cols-1 lg:grid-cols-12">
-
-        <!-- Left Column: Letter Form & Custom Studio -->
         <form id="letter-form" onsubmit="handleLetterSubmit(event)" class="lg:col-span-7 p-5 sm:p-6 space-y-5 border-b lg:border-b-0 lg:border-r border-parchment-300/80">
-
-          <!-- 1. Stationery Preset Strip + Studio Toggle -->
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
               <label class="text-xs font-semibold uppercase tracking-wider text-ink-700">
@@ -570,7 +511,6 @@
             <div id="preset-template-strip" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
           </div>
 
-          <!-- Collapsible Custom Keepsake Studio -->
           <div id="custom-studio-panel" class="hidden bg-white/95 border border-forgetmenot-200 rounded-2xl p-4 space-y-4 shadow-xs">
             <div class="flex items-center justify-between border-b border-stone-200 pb-2">
               <span class="text-xs font-bold uppercase tracking-wider text-forgetmenot-800">
@@ -582,15 +522,11 @@
               </button>
             </div>
 
-            <!-- Focus 1: Botanical Flower & Emblem Charm -->
             <div>
-              <label class="block text-xs font-semibold text-ink-700 mb-1.5">
-                1. Hanging Flower &amp; Keepsake Emblem
-              </label>
+              <label class="block text-xs font-semibold text-ink-700 mb-1.5">1. Hanging Flower &amp; Keepsake Emblem</label>
               <div id="studio-charms" class="grid grid-cols-3 sm:grid-cols-4 gap-1.5"></div>
             </div>
 
-            <!-- Focus 2: Hanging Tag Silhouette & Ribbon Cord -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-semibold text-ink-700 mb-1.5">2. Hanging Tag Shape</label>
@@ -602,11 +538,8 @@
               </div>
             </div>
 
-            <!-- Focus 3: Tag & Paper Color Harmony -->
             <div>
-              <label class="block text-xs font-semibold text-ink-700 mb-1.5">
-                4. Tag &amp; Stationery Color Palette
-              </label>
+              <label class="block text-xs font-semibold text-ink-700 mb-1.5">4. Tag &amp; Stationery Color Palette</label>
               <div id="studio-palettes" class="grid grid-cols-2 sm:grid-cols-4 gap-2 max-h-48 overflow-y-auto pr-1 letter-scroll"></div>
             </div>
 
@@ -646,7 +579,6 @@
             </div>
           </div>
 
-          <!-- 2. Choose Which Named Tree Branch to Hang On -->
           <div>
             <label class="block text-xs font-semibold text-ink-700 mb-1.5">
               2. Choose Which Tree Branch Your Memory Belongs To <span class="text-rose-600">*</span>
@@ -675,7 +607,6 @@
             </div>
           </div>
 
-          <!-- 3. Choose Hanging Flower Title Shown on the Tree -->
           <div>
             <label for="input-flower" class="block text-xs font-semibold text-ink-700 mb-1">
               3. Hanging Flower Name on Tree (Your Letter Title Stays Private Inside)
@@ -699,7 +630,6 @@
             </select>
           </div>
 
-          <!-- Author & Recipient -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label for="input-author" class="block text-xs font-semibold text-ink-700 mb-1">
@@ -719,7 +649,6 @@
             </div>
           </div>
 
-          <!-- Letter Title (Shown Inside When Unfolded) -->
           <div>
             <label for="input-title" class="block text-xs font-semibold text-ink-700 mb-1">
               Letter Heading (Shown Inside When Unfolded) <span class="text-rose-600">*</span>
@@ -729,7 +658,6 @@
               class="w-full px-3.5 py-2 rounded-xl bg-white border border-stone-300 text-sm text-ink-900 focus:outline-none focus:ring-2 focus:ring-forgetmenot-500/40 focus:border-forgetmenot-600" />
           </div>
 
-          <!-- Unlimited-Length Letter Body -->
           <div>
             <div class="flex items-center justify-between mb-1">
               <label for="input-body" class="text-xs font-semibold text-ink-700">
@@ -749,7 +677,7 @@
               class="px-4 py-2.5 rounded-full text-sm font-medium text-ink-700 hover:bg-parchment-200 transition cursor-pointer">
               Cancel
             </button>
-            <button type="submit"
+            <button id="submit-letter-btn" type="submit"
               class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-forgetmenot-700 hover:bg-forgetmenot-800 text-white text-sm font-semibold shadow-md transition cursor-pointer">
               <span>Hang Letter on Tree</span>
               <span>🌿</span>
@@ -803,9 +731,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 2: FULL STATIONERY READER MODAL                                 -->
-  <!-- ===================================================================== -->
+  <!-- MODAL 2: FULL STATIONERY READER MODAL -->
   <div id="reader-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-ink-900/65 backdrop-blur-xs overflow-y-auto" onclick="handleReaderBackdropClick(event)">
     <div id="reader-sheet"
       class="relative w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col transition-all duration-200">
@@ -849,9 +775,10 @@
         </div>
 
         <div class="flex items-center gap-2">
+          <!-- Shown ONLY for the original author's UID -->
           <button id="reader-delete-btn" type="button" onclick="deleteActiveLetter()"
             class="hidden px-3 py-1.5 rounded-full text-xs font-medium text-rose-700 bg-rose-100/80 hover:bg-rose-200 transition cursor-pointer">
-            Remove Note
+            Delete My Note
           </button>
           <button type="button" onclick="copyReaderShareText()"
             class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-black/10 hover:bg-black/15 transition cursor-pointer">
@@ -866,9 +793,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 3: ABOUT EVENT MODAL                                            -->
-  <!-- ===================================================================== -->
+  <!-- MODAL 3: ABOUT EVENT MODAL -->
   <div id="about-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink-900/60 backdrop-blur-xs" onclick="if(event.target===this) closeAboutModal()">
     <div class="w-full max-w-lg bg-parchment-50 rounded-3xl p-6 sm:p-8 border border-parchment-300 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
@@ -885,74 +810,11 @@
         <strong>Dementia: Letter of Memory</strong> is an ABCS-Healthcare community sanctuary honoring individuals living with dementia, their devoted caregivers, families, and healthcare volunteers.
       </p>
       <p class="text-sm text-ink-700 leading-relaxed">
-        Every letter hangs as a meaningful flower blossom on its corresponding community branch—keeping personal stories tucked safely inside until unfolded—so love, dignity, and remembrance remain visible for everyone.
+        Every letter hangs as a meaningful flower blossom on its corresponding community branch—visible identically to every visitor across devices, with each author able to manage their own note.
       </p>
       <div class="pt-2 flex justify-end">
         <button type="button" onclick="closeAboutModal()" class="px-5 py-2 rounded-full bg-forgetmenot-700 text-white text-sm font-semibold hover:bg-forgetmenot-800 cursor-pointer">
           Return to Sanctuary
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 4: SHARED REAL-TIME FIRESTORE SYNC MODAL                        -->
-  <!-- ===================================================================== -->
-  <div id="cloud-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink-900/60 backdrop-blur-xs" onclick="if(event.target===this) closeCloudModal()">
-    <div class="w-full max-w-xl bg-parchment-50 rounded-3xl p-6 sm:p-7 border border-parchment-300 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-forgetmenot-700">Everyone Sees Every Letter</span>
-          <h3 class="font-serif text-2xl font-bold text-ink-900">Shared Real-Time Memory Sync</h3>
-        </div>
-        <button type="button" onclick="closeCloudModal()" class="p-2 rounded-full hover:bg-parchment-200 text-ink-600 cursor-pointer">✕</button>
-      </div>
-
-      <p class="text-sm text-ink-700 leading-relaxed">
-        Connect a free Firebase Firestore project below so any letter submitted by any visitor is published to the shared tree in real time and can be read by everyone on any device. Your browser also keeps a local backup cache.
-      </p>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-        <div>
-          <label for="cfg-apiKey" class="block font-semibold text-ink-700 mb-1">apiKey</label>
-          <input id="cfg-apiKey" type="text" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-ink-900" />
-        </div>
-        <div>
-          <label for="cfg-authDomain" class="block font-semibold text-ink-700 mb-1">authDomain</label>
-          <input id="cfg-authDomain" type="text" placeholder="your-project.firebaseapp.com" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-ink-900" />
-        </div>
-        <div>
-          <label for="cfg-projectId" class="block font-semibold text-ink-700 mb-1">projectId</label>
-          <input id="cfg-projectId" type="text" placeholder="your-project-id" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-ink-900" />
-        </div>
-        <div>
-          <label for="cfg-storageBucket" class="block font-semibold text-ink-700 mb-1">storageBucket</label>
-          <input id="cfg-storageBucket" type="text" placeholder="your-project.appspot.com" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-ink-900" />
-        </div>
-        <div>
-          <label for="cfg-messagingSenderId" class="block font-semibold text-ink-700 mb-1">messagingSenderId</label>
-          <input id="cfg-messagingSenderId" type="text" placeholder="1234567890" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-ink-900" />
-        </div>
-        <div>
-          <label for="cfg-appId" class="block font-semibold text-ink-700 mb-1">appId</label>
-          <input id="cfg-appId" type="text" placeholder="1:1234567890:web:abcdef" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-ink-900" />
-        </div>
-      </div>
-
-      <div class="pt-2 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="seedSamplesToCloud()"
-            class="px-3.5 py-2 rounded-full text-xs font-semibold bg-sage-100 hover:bg-sage-700 hover:text-white text-sage-800 border border-sage-700/30 transition cursor-pointer">
-            Seed Sample Letters to Cloud
-          </button>
-          <button type="button" onclick="clearSharedCloudConfig()"
-            class="px-3.5 py-2 rounded-full text-xs font-semibold bg-parchment-200 hover:bg-parchment-300 text-ink-800 transition cursor-pointer">
-            Local Preview Only
-          </button>
-        </div>
-        <button type="button" onclick="saveAndConnectSharedCloud()"
-          class="px-5 py-2 rounded-full bg-forgetmenot-700 hover:bg-forgetmenot-800 text-white text-xs font-semibold shadow-xs transition cursor-pointer">
-          Connect &amp; Sync Live
         </button>
       </div>
     </div>
@@ -963,11 +825,14 @@
     <span id="toast-text">Memory hung on the tree!</span>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- APPLICATION LOGIC & REAL-TIME FIRESTORE SYNC                          -->
-  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC, UNIFIED REAL-TIME SYNC & AUTHOR-ONLY DELETION -->
   <script type="module">
     import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import {
+      getAuth,
+      signInAnonymously,
+      onAuthStateChanged
+    } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
     import {
       getFirestore,
       collection,
@@ -980,20 +845,16 @@
       serverTimestamp
     } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
-    const STORAGE_KEY = 'abcs_dementia_memory_letters_v5';
     const CUSTOM_TPL_STORAGE_KEY = 'abcs_dementia_custom_templates_v2';
-    const CLOUD_CFG_STORAGE_KEY = 'abcs_dementia_shared_cloud_cfg_v1';
     const SHARED_COLLECTION_NAME = 'shared_memory_letters';
 
-    // Paste your Firebase Web App config below before deploying to GitHub Pages
-    // so every visitor worldwide automatically connects to the shared live tree:
     const DEFAULT_FIREBASE_CONFIG = {
-    apiKey: "AIzaSyCvAwzZ-HQjk3foU2knHdL1bAKIbwwhGk4",
-    authDomain: "abcs-memory-tree.firebaseapp.com",
-    projectId: "abcs-memory-tree",
-    storageBucket: "abcs-memory-tree.firebasestorage.app",
-    messagingSenderId: "381592384717",
-    appId: "1:381592384717:web:fa9e46d301a61d47132584",
+      apiKey: "AIzaSyCvAwzZ-HQjk3foU2knHdL1bAKIbwwhGk4",
+      authDomain: "abcs-memory-tree.firebaseapp.com",
+      projectId: "abcs-memory-tree",
+      storageBucket: "abcs-memory-tree.firebasestorage.app",
+      messagingSenderId: "381592384717",
+      appId: "1:381592384717:web:fa9e46d301a61d47132584"
     };
 
     const PALETTES = [
@@ -1224,10 +1085,10 @@
     const SAMPLE_LETTERS = [
       {
         id: 'sample-1',
+        ownerUid: 'system-sample',
         branch: 'family',
         flowerKey: 'forgetmenot',
         templateName: 'Forget-Me-Not Blue',
-        isUserCreated: false,
         design: { ...BUILTIN_TEMPLATES.forgetmenot },
         author: 'Linh Nguyen',
         recipient: 'Bà Nội — Grandma Mai',
@@ -1243,10 +1104,10 @@ Dementia may have gently blurred the names of streets and the dates on the calen
       },
       {
         id: 'sample-2',
+        ownerUid: 'system-sample',
         branch: 'patient',
         flowerKey: 'sunflower',
         templateName: 'Marigold Yellow',
-        isUserCreated: false,
         design: { ...BUILTIN_TEMPLATES.vintage },
         author: 'Arthur Miller (Living with Early-Stage Dementia)',
         recipient: 'My Lifelong Companions & Loved Ones',
@@ -1262,10 +1123,10 @@ Thank you for walking beside me with kindness instead of hurry. Every laugh we s
       },
       {
         id: 'sample-3',
+        ownerUid: 'system-sample',
         branch: 'caregiver',
         flowerKey: 'lavender',
         templateName: 'Lavender Mist',
-        isUserCreated: false,
         design: { ...BUILTIN_TEMPLATES.candlelight },
         author: 'Nurse Elena Rostova, RN — Dementia Caregiver',
         recipient: 'Every Caregiver Walking the Long Night',
@@ -1279,10 +1140,10 @@ Please remember that you do not have to carry this journey alone. Even when your
       },
       {
         id: 'sample-4',
+        ownerUid: 'system-sample',
         branch: 'family',
         flowerKey: 'marigold',
         templateName: 'Warm Tangerine',
-        isUserCreated: false,
         design: { ...BUILTIN_TEMPLATES.sakura },
         author: 'Thomas Henderson (Lifelong Companion)',
         recipient: 'Evelyn — On Our 48th Anniversary',
@@ -1303,10 +1164,10 @@ Thomas`
       },
       {
         id: 'sample-5',
+        ownerUid: 'system-sample',
         branch: 'healthcare',
         flowerKey: 'rosemary',
         templateName: 'Rosemary Sage',
-        isUserCreated: false,
         design: {
           ...BUILTIN_TEMPLATES.forgetmenot,
           paletteId: 'rosemarysage',
@@ -1331,7 +1192,7 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
       }
     ];
 
-    let letters = [];
+    let letters = [...SAMPLE_LETTERS];
     let savedCustomTemplates = [];
     let activeDesign = { ...BUILTIN_TEMPLATES.forgetmenot };
     let selectedBranchRole = 'family';
@@ -1340,22 +1201,15 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
     let currentArchiveFilter = 'all';
     let activeReaderLetterId = null;
     let sharedDb = null;
+    let sharedAuth = null;
+    let currentVisitorUid = null;
     let unsubscribeSharedLetters = null;
 
-    function getActiveCloudConfig() {
-      try {
-        const raw = localStorage.getItem(CLOUD_CFG_STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.apiKey && parsed.projectId) return parsed;
-        }
-      } catch (e) {
-        console.warn('Could not read saved cloud config:', e);
+    function canCurrentVisitorDelete(letter) {
+      if (!letter || !letter.ownerUid || letter.ownerUid === 'system-sample') {
+        return false;
       }
-      if (DEFAULT_FIREBASE_CONFIG.apiKey && DEFAULT_FIREBASE_CONFIG.projectId) {
-        return DEFAULT_FIREBASE_CONFIG;
-      }
-      return null;
+      return Boolean(currentVisitorUid && letter.ownerUid === currentVisitorUid);
     }
 
     function updateCloudBadge(isLive, labelText) {
@@ -1369,7 +1223,18 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
       if (text) text.textContent = labelText;
     }
 
-    function connectSharedFirestore(cfg) {
+    async function ensureVisitorSignedIn() {
+      if (!sharedAuth) return null;
+      if (sharedAuth.currentUser) {
+        currentVisitorUid = sharedAuth.currentUser.uid;
+        return currentVisitorUid;
+      }
+      const cred = await signInAnonymously(sharedAuth);
+      currentVisitorUid = cred.user ? cred.user.uid : null;
+      return currentVisitorUid;
+    }
+
+    async function connectSharedFirestore(cfg) {
       if (typeof unsubscribeSharedLetters === 'function') {
         unsubscribeSharedLetters();
         unsubscribeSharedLetters = null;
@@ -1379,12 +1244,31 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
         const existingApp = getApps().find(a => a.name === appName);
         const app = existingApp || initializeApp(cfg, appName);
         sharedDb = getFirestore(app);
+        sharedAuth = getAuth(app);
+
+        onAuthStateChanged(sharedAuth, (user) => {
+          currentVisitorUid = user ? user.uid : null;
+          renderMessageTree();
+          window.renderArchive();
+          if (activeReaderLetterId) {
+            const activeLetter = letters.find(l => l.id === activeReaderLetterId);
+            const delBtn = document.getElementById('reader-delete-btn');
+            if (delBtn) {
+              delBtn.classList.toggle('hidden', !canCurrentVisitorDelete(activeLetter));
+            }
+          }
+        });
+
+        try {
+          await ensureVisitorSignedIn();
+        } catch (authErr) {
+          console.warn('Anonymous sign-in unavailable; check Firebase Auth settings:', authErr);
+        }
+
         const lettersQuery = query(
           collection(sharedDb, SHARED_COLLECTION_NAME),
           orderBy('createdAtMs', 'desc')
         );
-
-        updateCloudBadge(true, 'Live Shared Tree');
 
         unsubscribeSharedLetters = onSnapshot(
           lettersQuery,
@@ -1398,121 +1282,37 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
             });
 
             const remoteIds = new Set(remoteLetters.map(r => r.id));
-            const localSamplesAndDrafts = letters.filter(l => !remoteIds.has(l.id));
-            letters = [...remoteLetters, ...localSamplesAndDrafts];
-            saveLettersToStorage();
+            const builtInSamples = SAMPLE_LETTERS.filter(s => !remoteIds.has(s.id));
+            letters = [...remoteLetters, ...builtInSamples];
+
+            updateCloudBadge(true, 'Live Shared Tree');
             updateLetterCountBadge();
             renderMessageTree();
             window.renderArchive();
+
+            if (activeReaderLetterId && !letters.some(l => l.id === activeReaderLetterId)) {
+              window.closeReader();
+            }
           },
           (error) => {
             console.warn('Real-time Firestore listener error:', error);
-            updateCloudBadge(false, 'Local Preview Mode — Connect Cloud');
-            showToast('Live sync paused; showing cached memories.');
+            updateCloudBadge(false, 'Connection Error');
           }
         );
       } catch (err) {
         console.warn('Could not connect Firebase Firestore:', err);
         sharedDb = null;
-        updateCloudBadge(false, 'Local Preview Mode — Connect Cloud');
+        updateCloudBadge(false, 'Offline');
       }
     }
 
-    window.seedSamplesToCloud = async function() {
-      if (!sharedDb) {
-        showToast('Connect your Firebase config first before seeding samples.');
-        return;
-      }
-      try {
-        const now = Date.now();
-        await Promise.all(
-          SAMPLE_LETTERS.map((sample, idx) =>
-            setDoc(doc(sharedDb, SHARED_COLLECTION_NAME, sample.id), {
-              ...sample,
-              createdAtMs: now - idx * 60000,
-              serverTimestamp: serverTimestamp()
-            })
-          )
-        );
-        showToast('Sample letters seeded to the shared cloud tree!');
-      } catch (err) {
-        console.warn('Failed to seed samples:', err);
-        showToast('Could not seed samples; verify Firestore write rules.');
-      }
-    };
-
-    window.openCloudModal = function() {
-      const activeCfg = getActiveCloudConfig() || {};
-      ['apiKey', 'authDomain', 'projectId', 'storageBucket', 'messagingSenderId', 'appId'].forEach(key => {
-        const el = document.getElementById(`cfg-${key}`);
-        if (el) el.value = activeCfg[key] || '';
-      });
-      const modal = document.getElementById('cloud-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    };
-
-    window.closeCloudModal = function() {
-      const modal = document.getElementById('cloud-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    };
-
-    window.saveAndConnectSharedCloud = function() {
-      const cfg = {
-        apiKey: (document.getElementById('cfg-apiKey')?.value || '').trim(),
-        authDomain: (document.getElementById('cfg-authDomain')?.value || '').trim(),
-        projectId: (document.getElementById('cfg-projectId')?.value || '').trim(),
-        storageBucket: (document.getElementById('cfg-storageBucket')?.value || '').trim(),
-        messagingSenderId: (document.getElementById('cfg-messagingSenderId')?.value || '').trim(),
-        appId: (document.getElementById('cfg-appId')?.value || '').trim()
-      };
-      if (!cfg.apiKey || !cfg.projectId) {
-        showToast('Please enter at least apiKey and projectId.');
-        return;
-      }
-      try {
-        localStorage.setItem(CLOUD_CFG_STORAGE_KEY, JSON.stringify(cfg));
-      } catch (e) {
-        console.warn('Could not persist cloud config:', e);
-      }
-      window.closeCloudModal();
-      connectSharedFirestore(cfg);
-      showToast('Connected! Letters now sync live for everyone.');
-    };
-
-    window.clearSharedCloudConfig = function() {
-      try {
-        localStorage.removeItem(CLOUD_CFG_STORAGE_KEY);
-      } catch (e) {
-        console.warn('Could not remove cloud config:', e);
-      }
-      if (typeof unsubscribeSharedLetters === 'function') {
-        unsubscribeSharedLetters();
-        unsubscribeSharedLetters = null;
-      }
-      sharedDb = null;
-      window.closeCloudModal();
-      updateCloudBadge(false, 'Local Preview Mode — Connect Cloud');
-      showToast('Switched to local preview mode.');
-    };
-
     function initApp() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          letters = JSON.parse(saved);
-        } else {
-          letters = [...SAMPLE_LETTERS];
-          saveLettersToStorage();
-        }
         const savedTpls = localStorage.getItem(CUSTOM_TPL_STORAGE_KEY);
         if (savedTpls) {
           savedCustomTemplates = JSON.parse(savedTpls);
         }
-      } catch (err) {
-        letters = [...SAMPLE_LETTERS];
-      }
+      } catch (err) {}
 
       buildStudioControls();
       renderPresetStrip();
@@ -1522,12 +1322,7 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
       window.renderArchive();
       applyDesignToState({ ...BUILTIN_TEMPLATES.forgetmenot });
 
-      const activeCfg = getActiveCloudConfig();
-      if (activeCfg) {
-        connectSharedFirestore(activeCfg);
-      } else {
-        updateCloudBadge(false, 'Local Preview Mode — Connect Cloud');
-      }
+      connectSharedFirestore(DEFAULT_FIREBASE_CONFIG);
     }
 
     window.selectBranchRole = function(roleKey) {
@@ -1561,20 +1356,10 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
       renderMessageTree();
     };
 
-    function saveLettersToStorage() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(letters));
-      } catch (e) {
-        console.warn('Could not save to localStorage:', e);
-      }
-    }
-
     function saveCustomTemplatesToStorage() {
       try {
         localStorage.setItem(CUSTOM_TPL_STORAGE_KEY, JSON.stringify(savedCustomTemplates));
-      } catch (e) {
-        console.warn('Could not save custom templates:', e);
-      }
+      } catch (e) {}
     }
 
     function getTreeFlowerTribute(letter, design) {
@@ -1622,6 +1407,7 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
       const tagShapeClass = design.tagShape || 'tag-shape-classic';
       const tribute = getTreeFlowerTribute(letter, design);
       const branchZone = BRANCH_ZONES[letter.branch] || BRANCH_ZONES.family;
+      const isMine = canCurrentVisitorDelete(letter);
 
       const cordStyle = ribbonObj.style === 'dashed'
         ? `border-left: 2px dashed ${design.ribbonColor}; width: 0px;`
@@ -1666,8 +1452,8 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
                style="color: ${design.accentColor};">
             ${escapeHTML(tribute.meaning)}
           </div>
-          <div class="text-[8px] uppercase tracking-widest opacity-60 mt-1 pt-1 border-t border-current/15">
-            Tap to unfold
+          <div class="text-[8px] uppercase tracking-widest opacity-65 mt-1 pt-1 border-t border-current/15">
+            ${isMine ? 'Your Note • Tap to open' : 'Tap to unfold'}
           </div>
         </div>
       `;
@@ -1697,7 +1483,7 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
         : letters.filter(l => (l.branch || 'family') === currentTreeBranchFilter);
 
       countLabel.textContent = currentTreeBranchFilter === 'all'
-        ? `${letters.length} Letters of Memory organized across all 4 branches`
+        ? `${letters.length} Shared Letters of Memory across all 4 branches`
         : `${visibleLetters.length} ${visibleLetters.length === 1 ? 'Letter' : 'Letters'} on ${BRANCH_ZONES[currentTreeBranchFilter].label}`;
 
       if (plaquesOverlay) {
@@ -1834,6 +1620,7 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
         const fonts = FONT_PAIRINGS[design.fontPairing] || FONT_PAIRINGS['cormorant-lora'];
         const wordCount = countWords(letter.body);
         const readTimeMins = Math.max(1, Math.round(wordCount / 200));
+        const isMine = canCurrentVisitorDelete(letter);
 
         const card = document.createElement('article');
         card.onclick = () => window.openReader(letter.id);
@@ -1844,10 +1631,13 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
           ${getFrameOverlayHTML(design)}
           <div class="relative z-10">
             <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs mb-2.5">
-              <span class="px-2.5 py-0.5 rounded-full font-semibold"
-                    style="background-color: ${branchZone.badgeBg}; color: ${branchZone.badgeText};">
-                ${branchZone.icon} ${escapeHTML(branchZone.shortLabel)}
-              </span>
+              <div class="flex items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full font-semibold"
+                      style="background-color: ${branchZone.badgeBg}; color: ${branchZone.badgeText};">
+                  ${branchZone.icon} ${escapeHTML(branchZone.shortLabel)}
+                </span>
+                ${isMine ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/10">Your Note</span>' : ''}
+              </div>
               <span class="opacity-75">${wordCount.toLocaleString()} words • ${readTimeMins} min</span>
             </div>
 
@@ -2163,59 +1953,58 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
       document.getElementById('preview-author').textContent = author ? `— ${author}` : '— Your Name';
     };
 
-    window.handleLetterSubmit = function(event) {
+    window.handleLetterSubmit = async function(event) {
       event.preventDefault();
       const author = document.getElementById('input-author').value.trim();
       const recipient = document.getElementById('input-recipient').value.trim();
       const title = document.getElementById('input-title').value.trim();
       const body = document.getElementById('input-body').value.trim();
       const flowerVal = document.getElementById('input-flower').value;
+      const submitBtn = document.getElementById('submit-letter-btn');
 
       if (!author || !title || !body) return;
+      if (submitBtn) submitBtn.disabled = true;
 
-      const nowMs = Date.now();
-      const newLetter = {
-        id: 'letter-' + nowMs + '-' + Math.random().toString(36).slice(2, 6),
-        branch: selectedBranchRole,
-        flowerKey: flowerVal !== 'auto' ? flowerVal : (activeDesign.flowerKey || null),
-        templateName: activeDesign.name,
-        design: { ...activeDesign },
-        author,
-        recipient,
-        title,
-        body,
-        date: formatDateToday(),
-        createdAt: new Date(nowMs).toISOString(),
-        createdAtMs: nowMs,
-        isUserCreated: true
-      };
+      try {
+        const uid = await ensureVisitorSignedIn();
+        if (!sharedDb || !uid) {
+          showToast('Please enable Anonymous Authentication & Firestore to publish shared letters.');
+          return;
+        }
 
-      const chosenZone = BRANCH_ZONES[selectedBranchRole] || BRANCH_ZONES.family;
-      letters.unshift(newLetter);
-      saveLettersToStorage();
-      updateLetterCountBadge();
-      renderMessageTree();
-      window.renderArchive();
+        const nowMs = Date.now();
+        const newLetter = {
+          id: 'letter-' + nowMs + '-' + Math.random().toString(36).slice(2, 6),
+          ownerUid: uid,
+          branch: selectedBranchRole,
+          flowerKey: flowerVal !== 'auto' ? flowerVal : (activeDesign.flowerKey || null),
+          templateName: activeDesign.name,
+          design: { ...activeDesign },
+          author,
+          recipient,
+          title,
+          body,
+          date: formatDateToday(),
+          createdAt: new Date(nowMs).toISOString(),
+          createdAtMs: nowMs
+        };
 
-      document.getElementById('letter-form').reset();
-      window.selectBranchRole('family');
-      window.closeComposer();
-      window.switchView('canopy');
-
-      if (sharedDb) {
-        setDoc(doc(sharedDb, SHARED_COLLECTION_NAME, newLetter.id), {
+        const chosenZone = BRANCH_ZONES[selectedBranchRole] || BRANCH_ZONES.family;
+        await setDoc(doc(sharedDb, SHARED_COLLECTION_NAME, newLetter.id), {
           ...newLetter,
           serverTimestamp: serverTimestamp()
-        })
-          .then(() => {
-            showToast(`Published & hung on ${chosenZone.label} for everyone to read!`);
-          })
-          .catch((err) => {
-            console.warn('Firestore publish failed:', err);
-            showToast(`Hung locally on ${chosenZone.label}; check Firestore rules for sharing.`);
-          });
-      } else {
-        showToast(`Hung your flower memory on the ${chosenZone.label}!`);
+        });
+
+        document.getElementById('letter-form').reset();
+        window.selectBranchRole('family');
+        window.closeComposer();
+        window.switchView('canopy');
+        showToast(`Hung on ${chosenZone.label}! Only you can delete this letter.`);
+      } catch (err) {
+        console.warn('Firestore publish failed:', err);
+        showToast('Could not publish letter. Check Firebase Auth & Firestore rules.');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
     };
 
@@ -2266,11 +2055,7 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
       document.getElementById('reader-author').textContent = letter.author;
 
       const delBtn = document.getElementById('reader-delete-btn');
-      if (letter.isUserCreated) {
-        delBtn.classList.remove('hidden');
-      } else {
-        delBtn.classList.add('hidden');
-      }
+      delBtn.classList.toggle('hidden', !canCurrentVisitorDelete(letter));
 
       const modal = document.getElementById('reader-modal');
       modal.classList.remove('hidden');
@@ -2292,22 +2077,23 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
       }
     };
 
-    window.deleteActiveLetter = function() {
+    window.deleteActiveLetter = async function() {
       if (!activeReaderLetterId) return;
       const targetId = activeReaderLetterId;
-      letters = letters.filter(l => l.id !== targetId);
-      saveLettersToStorage();
-      updateLetterCountBadge();
-      renderMessageTree();
-      window.renderArchive();
-      window.closeReader();
+      const targetLetter = letters.find(l => l.id === targetId);
 
-      if (sharedDb) {
-        deleteDoc(doc(sharedDb, SHARED_COLLECTION_NAME, targetId))
-          .then(() => showToast('Note removed from the shared tree.'))
-          .catch(() => showToast('Note removed locally.'));
-      } else {
-        showToast('Note removed from the tree.');
+      if (!canCurrentVisitorDelete(targetLetter) || !sharedDb) {
+        showToast('You can only delete letters that you wrote.');
+        return;
+      }
+
+      try {
+        await deleteDoc(doc(sharedDb, SHARED_COLLECTION_NAME, targetId));
+        window.closeReader();
+        showToast('Your note has been deleted for everyone.');
+      } catch (err) {
+        console.warn('Delete blocked by Firestore rules:', err);
+        showToast('Only the original author can delete this letter.');
       }
     };
 
@@ -2428,9 +2214,7 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
         `;
       }
       if (frame === 'inset') {
-        return `
-          <div class="absolute inset-2.5 rounded-xl border pointer-events-none opacity-65" style="border-color: ${c};"></div>
-        `;
+        return `<div class="absolute inset-2.5 rounded-xl border pointer-events-none opacity-65" style="border-color: ${c};"></div>`;
       }
       if (frame === 'ornate') {
         return `
@@ -2482,7 +2266,6 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
         window.closeReader();
         window.closeComposer();
         window.closeAboutModal();
-        window.closeCloudModal();
       }
     });
 
