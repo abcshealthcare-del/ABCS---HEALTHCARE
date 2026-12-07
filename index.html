@@ -826,13 +826,9 @@
   </div>
 
   <!-- APPLICATION LOGIC, UNIFIED REAL-TIME SYNC & AUTHOR-ONLY DELETION -->
+ <!-- APPLICATION LOGIC, UNIFIED REAL-TIME SYNC & AUTHOR-ONLY DELETION -->
   <script type="module">
     import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-    import {
-      getAuth,
-      signInAnonymously,
-      onAuthStateChanged
-    } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
     import {
       getFirestore,
       collection,
@@ -846,7 +842,9 @@
     } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
     const CUSTOM_TPL_STORAGE_KEY = 'abcs_dementia_custom_templates_v2';
+    const VISITOR_OWNER_KEY_STORAGE = 'abcs_dementia_author_secret_v1';
     const SHARED_COLLECTION_NAME = 'shared_memory_letters';
+    const DELETE_PASS_COLLECTION = 'letter_delete_passes';
 
     const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "AIzaSyCvAwzZ-HQjk3foU2knHdL1bAKIbwwhGk4",
@@ -856,6 +854,27 @@
       messagingSenderId: "381592384717",
       appId: "1:381592384717:web:fa9e46d301a61d47132584"
     };
+
+    function getOrCreateVisitorOwnerKey() {
+      try {
+        let key = localStorage.getItem(VISITOR_OWNER_KEY_STORAGE);
+        if (!key || key.length < 20) {
+          const randPart = (typeof crypto !== 'undefined' && crypto.randomUUID)
+            ? crypto.randomUUID().replace(/-/g, '')
+            : (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2) + Date.now().toString(36));
+          key = 'author_' + randPart;
+          localStorage.setItem(VISITOR_OWNER_KEY_STORAGE, key);
+        }
+        return key;
+      } catch (e) {
+        if (!window.__sessionOwnerKey) {
+          window.__sessionOwnerKey = 'author_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        }
+        return window.__sessionOwnerKey;
+      }
+    }
+
+    const currentVisitorOwnerKey = getOrCreateVisitorOwnerKey();
 
     const PALETTES = [
       { id: 'forgetmenot',    name: 'Forget-Me-Not Blue', paper: '#EFF6FF', text: '#1E3A8A', border: '#3B82F6', ribbon: '#2563EB', accent: '#1D4ED8' },
@@ -1085,7 +1104,7 @@
     const SAMPLE_LETTERS = [
       {
         id: 'sample-1',
-        ownerUid: 'system-sample',
+        ownerKey: 'system-sample',
         branch: 'family',
         flowerKey: 'forgetmenot',
         templateName: 'Forget-Me-Not Blue',
@@ -1104,7 +1123,7 @@ Dementia may have gently blurred the names of streets and the dates on the calen
       },
       {
         id: 'sample-2',
-        ownerUid: 'system-sample',
+        ownerKey: 'system-sample',
         branch: 'patient',
         flowerKey: 'sunflower',
         templateName: 'Marigold Yellow',
@@ -1123,7 +1142,7 @@ Thank you for walking beside me with kindness instead of hurry. Every laugh we s
       },
       {
         id: 'sample-3',
-        ownerUid: 'system-sample',
+        ownerKey: 'system-sample',
         branch: 'caregiver',
         flowerKey: 'lavender',
         templateName: 'Lavender Mist',
@@ -1140,7 +1159,7 @@ Please remember that you do not have to carry this journey alone. Even when your
       },
       {
         id: 'sample-4',
-        ownerUid: 'system-sample',
+        ownerKey: 'system-sample',
         branch: 'family',
         flowerKey: 'marigold',
         templateName: 'Warm Tangerine',
@@ -1164,7 +1183,7 @@ Thomas`
       },
       {
         id: 'sample-5',
-        ownerUid: 'system-sample',
+        ownerKey: 'system-sample',
         branch: 'healthcare',
         flowerKey: 'rosemary',
         templateName: 'Rosemary Sage',
@@ -1201,15 +1220,13 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
     let currentArchiveFilter = 'all';
     let activeReaderLetterId = null;
     let sharedDb = null;
-    let sharedAuth = null;
-    let currentVisitorUid = null;
     let unsubscribeSharedLetters = null;
 
     function canCurrentVisitorDelete(letter) {
-      if (!letter || !letter.ownerUid || letter.ownerUid === 'system-sample') {
+      if (!letter || !letter.ownerKey || letter.ownerKey === 'system-sample') {
         return false;
       }
-      return Boolean(currentVisitorUid && letter.ownerUid === currentVisitorUid);
+      return letter.ownerKey === currentVisitorOwnerKey;
     }
 
     function updateCloudBadge(isLive, labelText) {
@@ -1223,18 +1240,7 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
       if (text) text.textContent = labelText;
     }
 
-    async function ensureVisitorSignedIn() {
-      if (!sharedAuth) return null;
-      if (sharedAuth.currentUser) {
-        currentVisitorUid = sharedAuth.currentUser.uid;
-        return currentVisitorUid;
-      }
-      const cred = await signInAnonymously(sharedAuth);
-      currentVisitorUid = cred.user ? cred.user.uid : null;
-      return currentVisitorUid;
-    }
-
-    async function connectSharedFirestore(cfg) {
+    function connectSharedFirestore(cfg) {
       if (typeof unsubscribeSharedLetters === 'function') {
         unsubscribeSharedLetters();
         unsubscribeSharedLetters = null;
@@ -1244,26 +1250,6 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
         const existingApp = getApps().find(a => a.name === appName);
         const app = existingApp || initializeApp(cfg, appName);
         sharedDb = getFirestore(app);
-        sharedAuth = getAuth(app);
-
-        onAuthStateChanged(sharedAuth, (user) => {
-          currentVisitorUid = user ? user.uid : null;
-          renderMessageTree();
-          window.renderArchive();
-          if (activeReaderLetterId) {
-            const activeLetter = letters.find(l => l.id === activeReaderLetterId);
-            const delBtn = document.getElementById('reader-delete-btn');
-            if (delBtn) {
-              delBtn.classList.toggle('hidden', !canCurrentVisitorDelete(activeLetter));
-            }
-          }
-        });
-
-        try {
-          await ensureVisitorSignedIn();
-        } catch (authErr) {
-          console.warn('Anonymous sign-in unavailable; check Firebase Auth settings:', authErr);
-        }
 
         const lettersQuery = query(
           collection(sharedDb, SHARED_COLLECTION_NAME),
@@ -1963,19 +1949,19 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
       const submitBtn = document.getElementById('submit-letter-btn');
 
       if (!author || !title || !body) return;
+      if (!sharedDb) {
+        showToast('Firestore is still connecting. Please wait a moment and try again.');
+        return;
+      }
+
       if (submitBtn) submitBtn.disabled = true;
 
       try {
-        const uid = await ensureVisitorSignedIn();
-        if (!sharedDb || !uid) {
-          showToast('Please enable Anonymous Authentication & Firestore to publish shared letters.');
-          return;
-        }
-
         const nowMs = Date.now();
+        const letterId = 'letter-' + nowMs + '-' + Math.random().toString(36).slice(2, 6);
         const newLetter = {
-          id: 'letter-' + nowMs + '-' + Math.random().toString(36).slice(2, 6),
-          ownerUid: uid,
+          id: letterId,
+          ownerKey: currentVisitorOwnerKey,
           branch: selectedBranchRole,
           flowerKey: flowerVal !== 'auto' ? flowerVal : (activeDesign.flowerKey || null),
           templateName: activeDesign.name,
@@ -1990,7 +1976,7 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
         };
 
         const chosenZone = BRANCH_ZONES[selectedBranchRole] || BRANCH_ZONES.family;
-        await setDoc(doc(sharedDb, SHARED_COLLECTION_NAME, newLetter.id), {
+        await setDoc(doc(sharedDb, SHARED_COLLECTION_NAME, letterId), {
           ...newLetter,
           serverTimestamp: serverTimestamp()
         });
@@ -2002,7 +1988,7 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
         showToast(`Hung on ${chosenZone.label}! Only you can delete this letter.`);
       } catch (err) {
         console.warn('Firestore publish failed:', err);
-        showToast('Could not publish letter. Check Firebase Auth & Firestore rules.');
+        showToast('Could not publish letter. Make sure Firestore Rules are published.');
       } finally {
         if (submitBtn) submitBtn.disabled = false;
       }
@@ -2088,7 +2074,13 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
       }
 
       try {
+        const passDocId = `${currentVisitorOwnerKey}_${targetId}`;
+        await setDoc(doc(sharedDb, DELETE_PASS_COLLECTION, passDocId), {
+          letterId: targetId,
+          createdAtMs: Date.now()
+        });
         await deleteDoc(doc(sharedDb, SHARED_COLLECTION_NAME, targetId));
+        await deleteDoc(doc(sharedDb, DELETE_PASS_COLLECTION, passDocId));
         window.closeReader();
         showToast('Your note has been deleted for everyone.');
       } catch (err) {
