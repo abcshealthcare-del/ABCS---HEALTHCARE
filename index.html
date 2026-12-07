@@ -188,13 +188,18 @@
           </button>
         </nav>
 
-        <!-- Clean Read-Only Shared Tree Status Badge -->
         <div id="cloud-sync-btn"
           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-white text-ink-900 border border-parchment-300 shadow-2xs select-none"
           title="Live Shared Community Tree">
           <span id="cloud-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
           <span id="cloud-status-text">Connecting Tree...</span>
         </div>
+
+        <button id="owner-mode-btn" type="button" onclick="toggleOwnerMode()"
+          class="px-3 py-2 rounded-full text-xs font-semibold bg-white text-ink-700 hover:text-ink-900 border border-parchment-300 shadow-2xs transition cursor-pointer"
+          title="Unlock Owner Mode to delete any letter">
+          🔒 Owner
+        </button>
 
         <button type="button" onclick="openAboutModal()"
           class="p-2.5 rounded-full text-ink-700 hover:text-ink-900 hover:bg-parchment-200/80 transition cursor-pointer"
@@ -775,7 +780,7 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <!-- Shown ONLY for the original author's UID -->
+          <!-- Shown for the original author OR unlocked owner -->
           <button id="reader-delete-btn" type="button" onclick="deleteActiveLetter()"
             class="hidden px-3 py-1.5 rounded-full text-xs font-medium text-rose-700 bg-rose-100/80 hover:bg-rose-200 transition cursor-pointer">
             Delete My Note
@@ -810,7 +815,7 @@
         <strong>Dementia: Letter of Memory</strong> is an ABCS-Healthcare community sanctuary honoring individuals living with dementia, their devoted caregivers, families, and healthcare volunteers.
       </p>
       <p class="text-sm text-ink-700 leading-relaxed">
-        Every letter hangs as a meaningful flower blossom on its corresponding community branch—visible identically to every visitor across devices, with each author able to manage their own note.
+        Every letter hangs as a meaningful flower blossom on its corresponding community branch—visible identically to every visitor across devices, with each author able to manage their own note and the site owner able to moderate any letter.
       </p>
       <div class="pt-2 flex justify-end">
         <button type="button" onclick="closeAboutModal()" class="px-5 py-2 rounded-full bg-forgetmenot-700 text-white text-sm font-semibold hover:bg-forgetmenot-800 cursor-pointer">
@@ -825,8 +830,7 @@
     <span id="toast-text">Memory hung on the tree!</span>
   </div>
 
-  <!-- APPLICATION LOGIC, UNIFIED REAL-TIME SYNC & AUTHOR-ONLY DELETION -->
- <!-- APPLICATION LOGIC, UNIFIED REAL-TIME SYNC & AUTHOR-ONLY DELETION -->
+  <!-- APPLICATION LOGIC, UNIFIED REAL-TIME SYNC, AUTHOR-ONLY & OWNER DELETION -->
   <script type="module">
     import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
     import {
@@ -843,8 +847,11 @@
 
     const CUSTOM_TPL_STORAGE_KEY = 'abcs_dementia_custom_templates_v2';
     const VISITOR_OWNER_KEY_STORAGE = 'abcs_dementia_author_secret_v1';
+    const OWNER_UNLOCK_STORAGE = 'abcs_tree_owner_unlocked_v1';
+    const OWNER_PASSCODE = 'ABCS-Owner-2026'; // Replace with your own private owner passcode
     const SHARED_COLLECTION_NAME = 'shared_memory_letters';
     const DELETE_PASS_COLLECTION = 'letter_delete_passes';
+    const OWNER_SESSION_COLLECTION = 'owner_admin_sessions';
 
     const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "AIzaSyCvAwzZ-HQjk3foU2knHdL1bAKIbwwhGk4",
@@ -875,6 +882,10 @@
     }
 
     const currentVisitorOwnerKey = getOrCreateVisitorOwnerKey();
+    let isOwnerUnlocked = false;
+    try {
+      isOwnerUnlocked = sessionStorage.getItem(OWNER_UNLOCK_STORAGE) === 'true';
+    } catch (e) {}
 
     const PALETTES = [
       { id: 'forgetmenot',    name: 'Forget-Me-Not Blue', paper: '#EFF6FF', text: '#1E3A8A', border: '#3B82F6', ribbon: '#2563EB', accent: '#1D4ED8' },
@@ -1223,11 +1234,50 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
     let unsubscribeSharedLetters = null;
 
     function canCurrentVisitorDelete(letter) {
-      if (!letter || !letter.ownerKey || letter.ownerKey === 'system-sample') {
-        return false;
-      }
+      if (!letter) return false;
+      if (isOwnerUnlocked) return true;
+      if (!letter.ownerKey || letter.ownerKey === 'system-sample') return false;
       return letter.ownerKey === currentVisitorOwnerKey;
     }
+
+    function refreshOwnerUI() {
+      const btn = document.getElementById('owner-mode-btn');
+      if (btn) {
+        btn.textContent = isOwnerUnlocked ? '🔓 Owner Mode' : '🔒 Owner';
+        btn.className = isOwnerUnlocked
+          ? 'px-3 py-2 rounded-full text-xs font-semibold bg-amber-100 text-amber-950 border border-amber-400 shadow-2xs transition cursor-pointer'
+          : 'px-3 py-2 rounded-full text-xs font-semibold bg-white text-ink-700 hover:text-ink-900 border border-parchment-300 shadow-2xs transition cursor-pointer';
+      }
+      const delBtn = document.getElementById('reader-delete-btn');
+      const activeLetter = letters.find(l => l.id === activeReaderLetterId);
+      if (delBtn && activeLetter) {
+        delBtn.classList.toggle('hidden', !canCurrentVisitorDelete(activeLetter));
+        delBtn.textContent = isOwnerUnlocked ? 'Delete Note (Owner)' : 'Delete My Note';
+      }
+      renderMessageTree();
+      window.renderArchive();
+    }
+
+    window.toggleOwnerMode = function() {
+      if (isOwnerUnlocked) {
+        isOwnerUnlocked = false;
+        try { sessionStorage.removeItem(OWNER_UNLOCK_STORAGE); } catch (e) {}
+        refreshOwnerUI();
+        showToast('Owner mode locked.');
+        return;
+      }
+
+      const entered = window.prompt('Enter owner passcode to manage any letter on the tree:');
+      if (entered === null) return;
+      if (entered === OWNER_PASSCODE) {
+        isOwnerUnlocked = true;
+        try { sessionStorage.setItem(OWNER_UNLOCK_STORAGE, 'true'); } catch (e) {}
+        refreshOwnerUI();
+        showToast('Owner mode unlocked — you can now delete any letter.');
+      } else {
+        showToast('Incorrect owner passcode.');
+      }
+    };
 
     function updateCloudBadge(isLive, labelText) {
       const dot = document.getElementById('cloud-status-dot');
@@ -1304,8 +1354,7 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
       renderPresetStrip();
       window.selectBranchRole('family');
       updateLetterCountBadge();
-      renderMessageTree();
-      window.renderArchive();
+      refreshOwnerUI();
       applyDesignToState({ ...BUILTIN_TEMPLATES.forgetmenot });
 
       connectSharedFirestore(DEFAULT_FIREBASE_CONFIG);
@@ -1419,6 +1468,10 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
         knotHTML = `<span class="w-3 h-3 rounded-full -mt-1 bg-amber-50 border-2 shadow-xs" style="border-color: ${design.ribbonColor};"></span>`;
       }
 
+      const tagFooterLabel = isMine
+        ? (isOwnerUnlocked ? 'Owner Access • Tap to open' : 'Your Note • Tap to open')
+        : 'Tap to unfold';
+
       return `
         ${branchWrapHTML}
         <div class="${cordHeightClass} w-[2px] -mt-0.5 opacity-95 transition-all group-hover:h-9" style="${cordStyle}"></div>
@@ -1439,7 +1492,7 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
             ${escapeHTML(tribute.meaning)}
           </div>
           <div class="text-[8px] uppercase tracking-widest opacity-65 mt-1 pt-1 border-t border-current/15">
-            ${isMine ? 'Your Note • Tap to open' : 'Tap to unfold'}
+            ${tagFooterLabel}
           </div>
         </div>
       `;
@@ -1985,7 +2038,7 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
         window.selectBranchRole('family');
         window.closeComposer();
         window.switchView('canopy');
-        showToast(`Hung on ${chosenZone.label}! Only you can delete this letter.`);
+        showToast(`Hung on ${chosenZone.label}! Only you (or unlocked owner) can delete this letter.`);
       } catch (err) {
         console.warn('Firestore publish failed:', err);
         showToast('Could not publish letter. Make sure Firestore Rules are published.');
@@ -2042,6 +2095,7 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
 
       const delBtn = document.getElementById('reader-delete-btn');
       delBtn.classList.toggle('hidden', !canCurrentVisitorDelete(letter));
+      delBtn.textContent = isOwnerUnlocked ? 'Delete Note (Owner)' : 'Delete My Note';
 
       const modal = document.getElementById('reader-modal');
       modal.classList.remove('hidden');
@@ -2068,24 +2122,48 @@ Thank you for adding your voice, your gratitude, and your remembrance to our com
       const targetId = activeReaderLetterId;
       const targetLetter = letters.find(l => l.id === targetId);
 
-      if (!canCurrentVisitorDelete(targetLetter) || !sharedDb) {
-        showToast('You can only delete letters that you wrote.');
+      if (!canCurrentVisitorDelete(targetLetter)) {
+        showToast('Unlock Owner mode or open a letter you wrote to delete it.');
+        return;
+      }
+
+      if (targetLetter && targetLetter.ownerKey === 'system-sample') {
+        letters = letters.filter(l => l.id !== targetId);
+        updateLetterCountBadge();
+        renderMessageTree();
+        window.renderArchive();
+        window.closeReader();
+        showToast('Sample letter removed from this view.');
+        return;
+      }
+
+      if (!sharedDb) {
+        showToast('Firestore is not connected.');
         return;
       }
 
       try {
-        const passDocId = `${currentVisitorOwnerKey}_${targetId}`;
-        await setDoc(doc(sharedDb, DELETE_PASS_COLLECTION, passDocId), {
-          letterId: targetId,
-          createdAtMs: Date.now()
-        });
-        await deleteDoc(doc(sharedDb, SHARED_COLLECTION_NAME, targetId));
-        await deleteDoc(doc(sharedDb, DELETE_PASS_COLLECTION, passDocId));
+        if (isOwnerUnlocked) {
+          await setDoc(doc(sharedDb, OWNER_SESSION_COLLECTION, targetId), {
+            letterId: targetId,
+            createdAtMs: Date.now()
+          });
+          await deleteDoc(doc(sharedDb, SHARED_COLLECTION_NAME, targetId));
+          await deleteDoc(doc(sharedDb, OWNER_SESSION_COLLECTION, targetId));
+        } else {
+          const passDocId = `${currentVisitorOwnerKey}_${targetId}`;
+          await setDoc(doc(sharedDb, DELETE_PASS_COLLECTION, passDocId), {
+            letterId: targetId,
+            createdAtMs: Date.now()
+          });
+          await deleteDoc(doc(sharedDb, SHARED_COLLECTION_NAME, targetId));
+          await deleteDoc(doc(sharedDb, DELETE_PASS_COLLECTION, passDocId));
+        }
         window.closeReader();
-        showToast('Your note has been deleted for everyone.');
+        showToast('Letter deleted for everyone.');
       } catch (err) {
-        console.warn('Delete blocked by Firestore rules:', err);
-        showToast('Only the original author can delete this letter.');
+        console.warn('Delete failed:', err);
+        showToast('Could not delete letter. Check Firestore rules.');
       }
     };
 
